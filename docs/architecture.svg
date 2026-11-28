@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="architecture-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-label="基于工具编排与证据校验的脑电疑似发作区间筛查框架架构图" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="760"><style>
+          text {
+            font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Inter", "Helvetica Neue", Arial, sans-serif;
+          }
+        </style>
+        <defs>
+          <!-- 箭头标记定义：深灰（主数据流）、紫色（知识增强支路）、琥珀橙（调度与校验回退）、青绿（辅助） -->
+          <marker id="arrow-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#334155"/>
+          </marker>
+          <marker id="arrow-slate-dash" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#64748B"/>
+          </marker>
+          <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#7C3AED"/>
+          </marker>
+          <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#D97706"/>
+          </marker>
+          <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#059669"/>
+          </marker>
+
+          <!-- 极轻微学术阴影滤镜，增强层次但不显浮夸 -->
+          <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="116%">
+            <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.05"/>
+          </filter>
+        </defs>
+
+        <!-- 纯白画布底色（确保导出的 SVG / PNG 始终为白底） -->
+        <rect id="svg-bg-rect" x="0" y="0" width="1200" height="760" fill="#FFFFFF"/>
+
+        <!-- =================================================================== -->
+        <!-- 1. 顶部紧凑图例区 (y = 14 .. 50)                                     -->
+        <!-- =================================================================== -->
+        <g id="legend-bar">
+          <rect x="44" y="14" width="1088" height="36" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+
+          <!-- 左侧：3 类计算范式节点色块图例 -->
+          <rect x="60" y="26" width="16" height="12" rx="3" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.3"/>
+          <text x="82" y="36" font-size="11.5" font-weight="500" fill="#334155">确定性处理 / 规则校验</text>
+
+          <rect x="224" y="26" width="16" height="12" rx="3" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.3"/>
+          <text x="246" y="36" font-size="11.5" font-weight="500" fill="#334155">LLM 推理 / Agent 编排</text>
+
+          <rect x="394" y="26" width="16" height="12" rx="3" fill="#ECFDF5" stroke="#10B981" stroke-width="1.3"/>
+          <text x="416" y="36" font-size="11.5" font-weight="500" fill="#334155">外部知识增强（消融支路）</text>
+
+          <!-- 分隔竖线 -->
+          <line x1="576" y1="22" x2="576" y2="42" stroke="#E2E8F0" stroke-width="1.2"/>
+
+          <!-- 右侧：3 类连线语义图例 -->
+          <line x1="596" y1="32" x2="632" y2="32" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow-gray)"/>
+          <text x="640" y="36" font-size="11.5" font-weight="500" fill="#334155">主数据流</text>
+
+          <line x1="712" y1="32" x2="748" y2="32" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arrow-purple)"/>
+          <text x="756" y="36" font-size="11.5" font-weight="500" fill="#334155">知识检索支路 (w/ KB)</text>
+
+          <line x1="904" y1="32" x2="940" y2="32" stroke="#D97706" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow-amber)"/>
+          <text x="948" y="36" font-size="11.5" font-weight="500" fill="#334155">调度与校验回退流</text>
+        </g>
+
+        <!-- =================================================================== -->
+        <!-- 2. 顶层 Agent 控制中枢 (y = 64 .. 122)                               -->
+        <!-- =================================================================== -->
+        <g id="orchestrator-layer" filter="url(#card-shadow)">
+          <rect x="44" y="64" width="1088" height="58" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6"/>
+          <!-- 左侧小型标识徽章 -->
+          <rect x="62" y="79" width="84" height="28" rx="6" fill="#7C3AED"/>
+          <text x="104" y="97" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">控制编排层</text>
+
+          <text x="598" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="#4C1D95">EEGAgent 工具编排与状态控制中枢（Orchestrator）</text>
+          <text x="598" y="109" text-anchor="middle" font-size="12" font-weight="400" fill="#5B21B6">统一调度扫描补选、按需局部特征测量与证据校验回退  ·  全程记录工具调用轨迹日志</text>
+        </g>
+
+        <!-- =================================================================== -->
+        <!-- 3. 阶段一：信号处理与 1→N 候选定位 (y = 156 .. 328)                  -->
+        <!-- =================================================================== -->
+        <g id="stage-1">
+          <!-- 阶段一外框 -->
+          <rect x="44" y="156" width="1088" height="172" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+          <text x="60" y="178" font-size="13" font-weight="700" fill="#1E293B">阶段一：信号处理与 1→N 候选定位</text>
+
+          <!-- 节点 1：输入脑电数据（中性灰蓝） -->
+          <g filter="url(#card-shadow)">
+            <rect x="60" y="194" width="172" height="120" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1.4"/>
+            <rect x="60" y="194" width="172" height="30" rx="8" fill="#F1F5F9"/>
+            <rect x="60" y="216" width="172" height="8" fill="#F1F5F9"/>
+            <line x1="60" y1="224" x2="232" y2="224" stroke="#CBD5E1" stroke-width="1"/>
+            <text x="146" y="214" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F172A">输入脑电数据</text>
+            <text x="146" y="254" text-anchor="middle" font-size="12" fill="#475569">CHB-MIT 多导联 EDF</text>
+            <text x="146" y="276" text-anchor="middle" font-size="12" fill="#475569">固定 20 分钟时序片段</text>
+            <rect x="86" y="289" width="120" height="18" rx="9" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+            <text x="146" y="301.5" text-anchor="middle" font-size="10.5" font-weight="500" fill="#475569">原始多通道波形输入</text>
+          </g>
+
+          <!-- 箭头 1 → 2 -->
+          <line x1="232" y1="254" x2="262" y2="254" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow-gray)"/>
+
+          <!-- 节点 2：信号预处理（浅蓝确定性） -->
+          <g filter="url(#card-shadow)">
+            <rect x="264" y="194" width="182" height="120" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.4"/>
+            <text x="355" y="220" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E3A8A">信号预处理</text>
+            <line x1="280" y1="231" x2="430" y2="231" stroke="#BFDBFE" stroke-width="1"/>
+            <text x="355" y="255" text-anchor="middle" font-size="12" fill="#334155">片段裁剪 · 导联去重</text>
+            <text x="355" y="277" text-anchor="middle" font-size="12" fill="#334155">带通滤波与底层特征提取</text>
+            <text x="355" y="299" text-anchor="middle" font-size="11" fill="#1D4ED8">（纯确定性信号处理）</text>
+          </g>
+
+          <!-- 箭头 2 → 3 -->
+          <line x1="446" y1="254" x2="476" y2="254" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow-gray)"/>
+
+          <!-- 节点 3：全段扫描与候选生成（组合节点，清晰区分规则与模型边界） -->
+          <g filter="url(#card-shadow)">
+            <rect x="478" y="194" width="258" height="120" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+            <text x="607" y="214" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F172A">全段扫描与候选生成</text>
+
+            <!-- 子块 A：确定性规则初筛（浅蓝） -->
+            <rect x="494" y="223" width="230" height="39" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+            <text x="609" y="239" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E3A8A">确定性规则初筛</text>
+            <text x="609" y="255" text-anchor="middle" font-size="10.8" fill="#334155">10s 摘要 · 幅度与线长阈值筛查</text>
+
+            <!-- 子块 B：Agent 候选补选（浅紫） -->
+            <rect x="494" y="268" width="230" height="39" rx="6" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.2"/>
+            <text x="609" y="284" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4C1D95">Agent 候选补选</text>
+            <text x="609" y="300" text-anchor="middle" font-size="10.8" fill="#334155">识别低幅 / 隐匿疑似发作段</text>
+          </g>
+
+          <!-- 箭头 3 → 4 及 1→N 胶囊标注 -->
+          <line x1="736" y1="254" x2="836" y2="254" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow-gray)"/>
+          <rect x="741" y="226" width="90" height="20" rx="10" fill="#FFFFFF" opacity="0.95" stroke="#CBD5E1" stroke-width="0.9"/>
+          <text x="786" y="239.5" text-anchor="middle" font-size="10.8" font-weight="600" fill="#0F172A">N 个候选 (1→N)</text>
+
+          <!-- 节点 4：候选局部测量与特征文本化（浅蓝确定性 + 青绿边框突出跨模态转换） -->
+          <g filter="url(#card-shadow)">
+            <rect x="838" y="194" width="278" height="120" rx="8" fill="#EFF6FF" stroke="#0D9488" stroke-width="1.6"/>
+            <text x="977" y="216" text-anchor="middle" font-size="13.5" font-weight="700" fill="#115E59">候选局部测量与特征文本化</text>
+            <text x="977" y="237" text-anchor="middle" font-size="11.8" fill="#334155">候选前后各最多 60 秒局部窗口</text>
+            <text x="977" y="255" text-anchor="middle" font-size="11.8" fill="#334155">时域 · 频谱 · 跨导联相关性计算</text>
+
+            <!-- 底部跨模态序列化高亮胶囊 -->
+            <rect x="850" y="266" width="254" height="39" rx="6" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.1"/>
+            <text x="977" y="282" text-anchor="middle" font-size="11" font-weight="700" fill="#0F766E">序列化 → 带证据编号的</text>
+            <text x="977" y="298" text-anchor="middle" font-size="11" font-weight="600" fill="#115E59">结构化文本 / JSON 数值证据卡</text>
+          </g>
+        </g>
+
+        <!-- =================================================================== -->
+        <!-- 4. 阶段二：逐候选证据推理与闭环校验 (y = 384 .. 578)                 -->
+        <!-- =================================================================== -->
+        <g id="stage-2">
+          <!-- 阶段二外框 -->
+          <rect x="44" y="384" width="1088" height="194" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+          <text x="60" y="406" font-size="13" font-weight="700" fill="#1E293B">阶段二：逐候选证据推理与闭环校验</text>
+
+          <!-- 右上角显著批处理粒度胶囊 -->
+          <rect x="900" y="391" width="216" height="22" rx="11" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="1"/>
+          <text x="1008" y="405.5" text-anchor="middle" font-size="11" font-weight="600" fill="#5B21B6">× N 个候选区间并发 / 循环处理</text>
+
+          <!-- 左半部分：可选知识增强虚线子框（消融实验对比区） -->
+          <rect x="58" y="418" width="466" height="146" rx="8" fill="#ECFDF5" fill-opacity="0.45" stroke="#10B981" stroke-width="1.3" stroke-dasharray="5,4"/>
+          <text x="72" y="437" font-size="11.5" font-weight="700" fill="#047857">可选知识增强支路 · 消融对比：w/o KB vs. w/ KB</text>
+
+          <!-- 节点 5：公开判读知识库（浅绿） -->
+          <g filter="url(#card-shadow)">
+            <rect x="72" y="448" width="176" height="100" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.4"/>
+            <text x="160" y="473" text-anchor="middle" font-size="13.5" font-weight="700" fill="#065F46">公开判读知识库</text>
+            <line x1="88" y1="484" x2="232" y2="484" stroke="#A7F3D0" stroke-width="1"/>
+            <text x="160" y="506" text-anchor="middle" font-size="12" fill="#334155">6 张临床判读知识卡</text>
+            <text x="160" y="528" text-anchor="middle" font-size="12" fill="#334155">演变 · 正常变异 · 伪迹</text>
+          </g>
+
+          <!-- 紫色虚线箭头 5 → 6 -->
+          <line x1="248" y1="498" x2="300" y2="498" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arrow-purple)"/>
+
+          <!-- 节点 6：按测量标签检索（浅绿） -->
+          <g filter="url(#card-shadow)">
+            <rect x="302" y="448" width="208" height="100" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.4"/>
+            <text x="406" y="473" text-anchor="middle" font-size="13.5" font-weight="700" fill="#065F46">按测量标签检索</text>
+            <line x1="318" y1="484" x2="494" y2="484" stroke="#A7F3D0" stroke-width="1"/>
+            <text x="406" y="506" text-anchor="middle" font-size="12" fill="#334155">主频 · 线长 · 相关性匹配</text>
+            <text x="406" y="528" text-anchor="middle" font-size="12" fill="#334155">通用 1 条 + 专题 0–2 条</text>
+          </g>
+
+          <!-- 紫色虚线箭头 6 → 7（判读先验） -->
+          <line x1="510" y1="498" x2="586" y2="498" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arrow-purple)"/>
+          <rect x="520" y="473" width="56" height="18" rx="4" fill="#FFFFFF" opacity="0.94" stroke="#DDD6FE" stroke-width="0.8"/>
+          <text x="548" y="485.5" text-anchor="middle" font-size="10.8" font-weight="600" fill="#6D28D9">判读先验</text>
+
+          <!-- 节点 7：Agent 证据判定（浅紫核心视觉焦点） -->
+          <g filter="url(#card-shadow)">
+            <rect x="588" y="438" width="228" height="98" rx="8" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
+            <text x="702" y="460" text-anchor="middle" font-size="14" font-weight="700" fill="#4C1D95">Agent 证据判定</text>
+            <!-- 模型规格微徽章 -->
+            <rect x="638" y="467" width="128" height="19" rx="9.5" fill="#EDE9FE" stroke="#A78BFA" stroke-width="0.9"/>
+            <text x="702" y="480" text-anchor="middle" font-size="11" font-weight="600" fill="#5B21B6">Qwen3-8B (BF16)</text>
+            <text x="702" y="504" text-anchor="middle" font-size="11.8" fill="#334155">输出：疑似 / 排除 / 不确定</text>
+            <text x="702" y="523" text-anchor="middle" font-size="11.8" fill="#334155">强制绑定引用证据编号</text>
+          </g>
+
+          <!-- 深灰实线箭头 7 → 8 -->
+          <line x1="816" y1="487" x2="864" y2="487" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow-gray)"/>
+
+          <!-- 节点 8：证据校验与边界复核（浅蓝确定性校验） -->
+          <g filter="url(#card-shadow)">
+            <rect x="866" y="438" width="250" height="98" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+            <text x="991" y="464" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E3A8A">证据校验与边界复核</text>
+            <line x1="884" y1="475" x2="1098" y2="475" stroke="#BFDBFE" stroke-width="1"/>
+            <text x="991" y="498" text-anchor="middle" font-size="12" fill="#334155">核验证据编号与数值支持</text>
+            <text x="991" y="519" text-anchor="middle" font-size="12" fill="#334155">筛选边界待复核不确定项</text>
+          </g>
+
+          <!-- 核心纠错回退闭环（橙色虚线）：节点 8 底部 → 节点 7 底部 -->
+          <path d="M 944 536 L 944 560 L 702 560 L 702 538" fill="none" stroke="#D97706" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow-amber)"/>
+          <rect x="734" y="549" width="180" height="20" rx="10" fill="#FFFFFF" opacity="0.95" stroke="#FCD34D" stroke-width="1"/>
+          <text x="824" y="562.5" text-anchor="middle" font-size="10.8" font-weight="600" fill="#B45309">核验失败 / 不确定项复核回环</text>
+        </g>
+
+        <!-- =================================================================== -->
+        <!-- 5. 阶段三：区间后处理与结构化输出 (y = 612 .. 742)                   -->
+        <!-- =================================================================== -->
+        <g id="stage-3">
+          <!-- 阶段三外框 -->
+          <rect x="44" y="612" width="1088" height="130" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+          <text x="60" y="634" font-size="13" font-weight="700" fill="#1E293B">阶段三：区间后处理与结构化输出</text>
+
+          <!-- 左卡：区间后处理与聚合（浅蓝确定性） -->
+          <g filter="url(#card-shadow)">
+            <rect x="64" y="646" width="448" height="80" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.4"/>
+            <text x="288" y="672" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E3A8A">区间后处理与聚合（N → K）</text>
+            <text x="288" y="695" text-anchor="middle" font-size="12" fill="#334155">多候选去重 · 重叠窗口合并 · 起止时间戳边界修正</text>
+            <text x="288" y="714" text-anchor="middle" font-size="11.5" fill="#1D4ED8">生成时间连续、边界清晰的独立疑似发作事件区间</text>
+          </g>
+
+          <!-- 实线箭头 左卡 → 右卡 -->
+          <line x1="512" y1="686" x2="602" y2="686" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow-gray)"/>
+          <rect x="519" y="661" width="76" height="19" rx="9.5" fill="#FFFFFF" opacity="0.95" stroke="#CBD5E1" stroke-width="0.8"/>
+          <text x="557" y="674" text-anchor="middle" font-size="10.8" font-weight="600" fill="#334155">K 个事件区间</text>
+
+          <!-- 右卡：结构化筛查输出与临床复核出口（中性灰蓝） -->
+          <g filter="url(#card-shadow)">
+            <rect x="604" y="646" width="512" height="80" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"/>
+            <rect x="604" y="646" width="512" height="28" rx="8" fill="#F1F5F9"/>
+            <rect x="604" y="666" width="512" height="8" fill="#F1F5F9"/>
+            <line x1="604" y1="674" x2="1116" y2="674" stroke="#CBD5E1" stroke-width="1"/>
+            <text x="860" y="665" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F172A">结构化筛查输出与临床复核出口</text>
+            <text x="860" y="696" text-anchor="middle" font-size="12" fill="#334155">疑似发作起止区间 · 待人工复核队列 (Human-in-the-Loop)</text>
+            <text x="860" y="715" text-anchor="middle" font-size="11.8" fill="#475569">局部数值证据卡 · Agent 工具调用完整轨迹日志</text>
+          </g>
+        </g>
+
+        <!-- =================================================================== -->
+        <!-- 6. 跨层主数据流、消融支路与 Agent 调度连线                           -->
+        <!-- =================================================================== -->
+        <g id="cross-layer-edges">
+          <!-- (A) 顶层控制中枢 → 阶段一、阶段二 3 条橙色虚线调度流 -->
+          <!-- 调度 1：补选调度 → 节点 3（全段扫描与候选生成 / Agent 候选补选） -->
+          <path d="M 607 122 L 607 192" fill="none" stroke="#D97706" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow-amber)"/>
+          <rect x="574" y="130" width="66" height="19" rx="9.5" fill="#FFFFFF" opacity="0.95" stroke="#FCD34D" stroke-width="0.9"/>
+          <text x="607" y="143" text-anchor="middle" font-size="10.8" font-weight="600" fill="#B45309">补选调度</text>
+
+          <!-- 调度 2：按需测距/补测 → 节点 4（候选局部测量与特征文本化） -->
+          <path d="M 977 122 L 977 192" fill="none" stroke="#D97706" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow-amber)"/>
+          <rect x="927" y="130" width="100" height="19" rx="9.5" fill="#FFFFFF" opacity="0.95" stroke="#FCD34D" stroke-width="0.9"/>
+          <text x="977" y="143" text-anchor="middle" font-size="10.8" font-weight="600" fill="#B45309">按需测距 / 补测</text>
+
+          <!-- 调度 3：推理编排 → 沿右外侧正交通道直达阶段二节点 7（零交叉） -->
+          <path d="M 1132 82 L 1154 82 L 1154 425 L 766 425 L 766 436" fill="none" stroke="#D97706" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow-amber)"/>
+          <rect x="812" y="415" width="66" height="19" rx="9.5" fill="#FFFFFF" opacity="0.95" stroke="#FCD34D" stroke-width="0.9"/>
+          <text x="845" y="428" text-anchor="middle" font-size="10.8" font-weight="600" fill="#B45309">推理编排</text>
+
+          <!-- 补测回传支路：节点 8 右侧 → 沿最右通道回传控制中枢请求补充局部测量 -->
+          <path d="M 1116 487 L 1178 487 L 1178 106 L 1134 106" fill="none" stroke="#D97706" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-amber)"/>
+          <rect x="1167" y="250" width="22" height="72" rx="11" fill="#FFFFFF" opacity="0.95" stroke="#FCD34D" stroke-width="0.9"/>
+          <text x="1178" y="266" text-anchor="middle" font-size="10.5" font-weight="600" fill="#B45309">
+            <tspan x="1178" dy="0">请</tspan>
+            <tspan x="1178" dy="14.5">求</tspan>
+            <tspan x="1178" dy="14.5">补</tspan>
+            <tspan x="1178" dy="14.5">测</tspan>
+          </text>
+
+          <!-- (B) 阶段一节点 4 → 阶段二跨层主数据流 & 紫色消融支路 -->
+          <!-- 主数据流（深灰实线）：节点 4 → 节点 7 -->
+          <path d="M 977 314 L 977 352 L 698 352 L 698 436" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow-gray)"/>
+          <rect x="748" y="341" width="184" height="21" rx="10" fill="#FFFFFF" opacity="0.95" stroke="#CBD5E1" stroke-width="0.9"/>
+          <text x="840" y="355" text-anchor="middle" font-size="11" font-weight="600" fill="#1E293B">结构化数值证据卡 + 证据编号</text>
+
+          <!-- 分流节点圆点 -->
+          <circle cx="698" cy="352" r="3.2" fill="#7C3AED"/>
+
+          <!-- 知识增强消融支路（紫色虚线）：分流至阶段二节点 6 -->
+          <path d="M 698 352 L 406 352 L 406 446" fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arrow-purple)"/>
+          <rect x="448" y="341" width="206" height="21" rx="10" fill="#FFFFFF" opacity="0.95" stroke="#DDD6FE" stroke-width="0.9"/>
+          <text x="551" y="355" text-anchor="middle" font-size="11" font-weight="600" fill="#6D28D9">三类测量标签（主频/线长/相关性）</text>
+
+          <!-- (C) 阶段二节点 8 → 阶段三左卡（顺滑正交连接，无逆向穿框） -->
+          <path d="M 1044 536 L 1044 595 L 340 595 L 340 644" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow-gray)"/>
+          <rect x="608" y="584" width="168" height="21" rx="10" fill="#FFFFFF" opacity="0.95" stroke="#CBD5E1" stroke-width="0.9"/>
+          <text x="692" y="598" text-anchor="middle" font-size="11" font-weight="600" fill="#1E293B">通过校验的 N 条候选判定</text>
+        </g>
+
+        <!-- =================================================================== -->
+        <!-- 7. 可选模块：离线事件级评测对照区（默认隐藏，勾选后平滑显示）         -->
+        <!-- =================================================================== -->
+        
+      </svg>
