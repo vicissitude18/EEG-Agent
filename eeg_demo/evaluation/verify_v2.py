@@ -1,8 +1,8 @@
 """Audit saved evidence/decisions, code versions and policy accounting."""
 import json,hashlib
 from pathlib import Path
-from paths import ROOT,save
-from support_policy import support_summary
+from eeg_demo.paths import ROOT,save
+from eeg_demo.agent.support_policy import support_summary
 def main():
     manifest=json.loads((ROOT/'results/manifest_v2.json').read_text())
     assert len(manifest['files'])==6 and len({f['subject'] for f in manifest['files']})==3
@@ -11,7 +11,11 @@ def main():
     for run in ['fixed','final']:
         folder=ROOT/'results'/run;env=json.loads((folder/'environment.json').read_text());score=json.loads((folder/'score.json').read_text())
         for name,digest in env['code_sha256'].items():
-            path=folder/(Path(name).stem+'_snapshot.py') if (folder/(Path(name).stem+'_snapshot.py')).exists() else ROOT/name
+            path = ROOT / name
+            if Path(name).name == name:
+                path = folder / (Path(name).stem + '_snapshot.py')
+                if not path.exists():
+                    path = ROOT / 'results' / 'source_snapshots' / (name + '.txt')
             assert hashlib.sha256(path.read_bytes()).hexdigest()==digest,(run,name,'code hash')
         assert env['schema_alias_fix'] and score['n']==score['completed']==6
         for c in score['cases']:

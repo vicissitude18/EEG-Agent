@@ -1,7 +1,7 @@
 """Integration preflight with a clearly labelled stub; never a model result."""
 import json,copy,tempfile
 from pathlib import Path
-from run_v2 import ROOT,BENCH,EvidenceAgent,EEGAgent,Scenario,read_jsonl
+from eeg_demo.agent.run_v2 import ROOT,BENCH,EvidenceAgent,EEGAgent,Scenario,read_jsonl
 class Stub:
     def generate(self,messages,tools):
         fn=tools[0]['function'];name=fn['name'];args={}
@@ -15,7 +15,7 @@ class Stub:
         raw=json.dumps({'name':name,'arguments':args})
         return '<tool_call>'+raw+'</tool_call>',[{'name':name,'arguments':args}],{'input_tokens':0,'output_tokens':0,'generation_seconds':0}
 def main():
-    from schema_utils import check_schema_isolation
+    from eeg_demo.agent.schema_utils import check_schema_isolation
     check_schema_isolation()
     assert EvidenceAgent.run is EEGAgent.run
     manifest=json.loads((ROOT/'results/manifest_v2.json').read_text());f=manifest['files'][0]

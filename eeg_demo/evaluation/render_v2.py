@@ -1,7 +1,7 @@
 """Render all completed/failed cases and every candidate, with evidence links."""
 import argparse,base64,html,json
 from pathlib import Path
-from paths import ROOT
+from eeg_demo.paths import ROOT
 def evidence_tables(e):
     groups=[]
     def fmt(x):return '缺失' if x is None else f'{x:.3f}'

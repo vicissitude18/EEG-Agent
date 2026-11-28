@@ -41,24 +41,38 @@
 EEG-Agent/
 ├── README.md                # 项目说明与运行入口
 ├── docs/architecture.svg     # 可编辑架构图
-├── bootstrap.py              # 获取固定版本的上游实现
-├── requirements.txt          # Python 依赖清单
-├── model_source.json         # Qwen3-8B 仓库名与权重版本
-├── prepare_v2.py             # 下载、校验、裁剪和生成输入清单
-├── evidence_tools.py         # 全段扫描、候选工具、局部证据
-├── run_v2.py / local_qwen.py   # Agent 调度及本地模型推理
-├── support_policy.py         # 判定的数值支持检查
-├── refine_v2.py              # 待复核候选的二次判定
-├── score_v2.py / render_v2.py  # 离线评分、时间线和证据卡
-├── check_v2.py / verify_v2.py  # 流程预检与保存结果核验
+├── eeg_demo/
+│   ├── paths.py              # 共用路径、上游依赖定位和 JSON 读写
+│   ├── preparation/          # 数据与环境准备
+│   │   ├── bootstrap.py
+│   │   └── prepare_v2.py
+│   ├── signals/              # 扫描脑电、筛选候选、生成局部证据
+│   │   └── evidence_tools.py
+│   ├── agent/                # 智能体调度、判定和边界复核
+│   │   ├── run_v2.py
+│   │   ├── local_qwen.py
+│   │   ├── schema_utils.py
+│   │   ├── support_policy.py
+│   │   └── refine_v2.py
+│   └── evaluation/           # 评分、可视化、回放和核验
+│       ├── score_v2.py
+│       ├── render_v2.py
+│       ├── summarize_v2.py
+│       ├── build_notebook.py
+│       ├── export_v2.py
+│       ├── check_v2.py
+│       └── verify_v2.py
+├── requirements.txt
+├── model_source.json
 ├── demo_v2.html / demo_v2.ipynb
 └── results/
     ├── manifest_v2.json
+    ├── source_snapshots/     # 与历史运行记录中的 SHA-256 对应的源码副本
     ├── fixed/                # 证据门槛开启时的第一轮结果
     └── final/                # 复用保存证据完成边界复核后的结果
 ```
 
-`results/fixed/` 和 `results/final/` 保存随仓库发布的六例演示。新推理应使用独立的输出目录，所以每次运行都能保留自己的配置、耗时与判断。数据下载后放在 `data/`，上游代码由准备脚本放在 `vendor/`。公开版默认按准备脚本中的六例清单运行。做更大规模的开发评测时，应先固定新的样本清单、公开标注的选取方式和裁剪偏移，再开始推理。
+在仓库根目录使用 `python -m` 运行对应模块。`results/source_snapshots/` 保存核验历史结果所需的原始源码字节。`results/fixed/` 和 `results/final/` 保存随仓库发布的六例演示。新推理应使用独立的输出目录，所以每次运行都能保留自己的配置、耗时与判断。数据下载后放在 `data/`，上游代码由准备脚本放在 `vendor/`。公开版默认按准备脚本中的六例清单运行。做更大规模的开发评测时，应先固定新的样本清单、公开标注的选取方式和裁剪偏移，再开始推理。
 
 <a name="installation"></a>
 
@@ -79,10 +93,10 @@ git rev-parse HEAD
 python --version
 python -m pip install -r requirements.txt
 python -c 'import torch; print(torch.__version__, torch.version.hip, torch.version.cuda); assert torch.cuda.is_available(); print(torch.cuda.get_device_name(0))'
-python bootstrap.py
+python -m eeg_demo.preparation.bootstrap
 ```
 
-GPU 检查应打印设备名称。上游准备脚本完成时打印 `UPSTREAM_READY`。即使使用 ROCm，PyTorch 也通过 `torch.cuda` 接口报告可用的设备。准备脚本从 `sources.json` 对应的固定版本获取上游代码，便于核对工具接口和事件评分口径。
+GPU 检查应打印设备名称。上游准备脚本完成时打印 `UPSTREAM_READY`。即使使用 ROCm，PyTorch 也通过 `torch.cuda` 接口报告可用的设备。准备脚本获取固定版本的上游代码，并把提交号写入 `sources.json`，便于核对工具接口和事件评分口径。
 
 Qwen3-8B 的仓库名和 revision 记录在 `model_source.json`。可以直接指定本机已有的同版本快照绝对路径。首次下载可运行下面的命令。模型加载器读取本地目录，建议保留完整快照。
 
@@ -100,12 +114,12 @@ test -d "$MODEL_PATH" && printf '%s\n' "$MODEL_PATH"
 从仓库目录执行以下命令。准备脚本会下载、校验并裁剪六例演示输入。`--limit 1` 将本次模型推理限制在第一段二十分钟记录。预检用替身模型验证工具流程、缓存与证据编号约束，正式推理才加载 Qwen3-8B。时间预算包含多少下载和初始化工作，取决于这台服务器已有的缓存与依赖。
 
 ```bash
-python prepare_v2.py
-python check_v2.py
+python -m eeg_demo.preparation.prepare_v2
+python -m eeg_demo.evaluation.check_v2
 RUN_NAME="first-eeg-$(date +%Y%m%d-%H%M%S)"
-python run_v2.py --guarded --limit 1 --model-path "$MODEL_PATH" --output "$RUN_NAME"
+python -m eeg_demo.agent.run_v2 --guarded --limit 1 --model-path "$MODEL_PATH" --output "$RUN_NAME"
 python -c 'import json, sys; from pathlib import Path; p = Path("results") / sys.argv[1]; rows = json.loads((p / "runs.json").read_text()); assert len(rows) == 1 and rows[0]["status"] == "completed" and (p / "case_01/prediction.json").is_file(); print("REAL_EEG_COMPLETED", p)' "$RUN_NAME"
-python score_v2.py --output "$RUN_NAME"
+python -m eeg_demo.evaluation.score_v2 --output "$RUN_NAME"
 ```
 
 `PREFLIGHT_PASS` 表示预检通过。`REAL_EEG_COMPLETED` 表示真实片段产生了预测文件。检查 `results/<本次目录>/case_01/prediction.json`、`trace.json` 和 `scan.json`，并在同次运行的 `score.json` 查看事件评测。即使疑似列表为空，也可以通过候选记录和完成状态确认实际执行。若 `runs.json` 中出现失败状态或预算耗尽，应优先查该段的工具调用轨迹。单段示例用来核验运行链路，完整公开演示的指标按六段合计。
@@ -115,24 +129,42 @@ python score_v2.py --output "$RUN_NAME"
 在仓库目录运行下列命令。脚本核验第一轮与复核版各六段保存结果，打印 `passed` 并写入 `results/integrity_v2.json`。它适合检查提交材料的证据引用、覆盖范围和文件完整性。
 
 ```bash
-python -X utf8 verify_v2.py
+python -X utf8 -m eeg_demo.evaluation.verify_v2
 ```
 
 ### 示例三 · 回放六段时间线和候选证据
 
 打开 [保存输出的 Notebook][notebook]，从案例总览选择一个候选。也可在本地克隆目录打开 `demo_v2.html`，保持 `results/` 原有目录结构，页面才能加载时间线和候选图像。对照参考区间、疑似区间和待复核区间，并检查同一候选的三类局部测量。
 
+要把公开演示从云端带回本机，在保留原版回放页面的仓库根目录运行下面的导出命令。`--clean` 选取公开的六例结果，`--compact` 保留最终回放所需的图片。若已为自己的运行重新生成页面，导出时去掉这两个选项，即可一同带走对应的结果和图片。下载生成的 `cloud_v2_export.txt`，在本机用 Python 解包。
+
+```bash
+# 云端
+python -m eeg_demo.evaluation.export_v2 --compact --clean
+# 本机，在下载文件所在目录运行
+python -c 'import base64, io, zipfile; from pathlib import Path; z = zipfile.ZipFile(io.BytesIO(base64.decodebytes(Path("cloud_v2_export.txt").read_bytes()))); z.extractall("eeg-replay")'
+cd eeg-replay
+python -X utf8 -m eeg_demo.evaluation.verify_v2
+```
+
 ### 复跑完整六段与边界复核
 
-将示例一的推理参数改为 `--limit 6`，并给本次运行指定新的目录名。对该目录依次运行评分和绘图脚本。绘图脚本会生成新的根目录回放页面，建议在单独的复跑工作目录中生成，便于与发布时的页面对照。
+完成示例一的数据准备后，可用下面的命令跑完六段，并为本次结果生成评分与时间线。绘图命令会写入根目录的 `demo_v2.html`，建议在单独的复跑工作目录中执行。
 
-若还要运行 `refine_v2.py`，按当前实现，在仓库的相邻目录配置 `../eeg-agent-demo/results/qwen_download.json`。该 JSON 的 `snapshot_path` 字段填模型快照绝对路径。首次推理可显式传入 `--model-path`，边界复核从上述 JSON 读取快照。给复核版选择一个尚未使用的输出目录。
+```bash
+RUN_NAME="six-eeg-$(date +%Y%m%d-%H%M%S)"
+python -m eeg_demo.agent.run_v2 --guarded --limit 6 --model-path "$MODEL_PATH" --output "$RUN_NAME"
+python -m eeg_demo.evaluation.score_v2 --output "$RUN_NAME"
+python -m eeg_demo.evaluation.render_v2 --output "$RUN_NAME"
+```
+
+若还要运行 `eeg_demo/agent/refine_v2.py`，按当前实现，在仓库的相邻目录配置 `../eeg-agent-demo/results/qwen_download.json`。该 JSON 的 `snapshot_path` 字段填模型快照绝对路径。首次推理可显式传入 `--model-path`，边界复核从上述 JSON 读取快照。给复核版选择一个尚未使用的输出目录。
 
 ```bash
 REVIEW_NAME="${RUN_NAME}-review"
-python refine_v2.py --source "$RUN_NAME" --output "$REVIEW_NAME"
-python score_v2.py --output "$REVIEW_NAME"
-python render_v2.py --output "$REVIEW_NAME"
+python -m eeg_demo.agent.refine_v2 --source "$RUN_NAME" --output "$REVIEW_NAME"
+python -m eeg_demo.evaluation.score_v2 --output "$REVIEW_NAME"
+python -m eeg_demo.evaluation.render_v2 --output "$REVIEW_NAME"
 ```
 
 <a name="outputs"></a>
@@ -174,14 +206,14 @@ python render_v2.py --output "$REVIEW_NAME"
 - **漏检与复核负担。** 某些幅度较低或变化不明显的事件可能在候选阶段漏掉，也可能停在待复核队列。用 `score.json` 中的参考事件覆盖记录和 `decisions.json` 中的状态定位具体环节，再比较调整前后的召回率及每小时误报。扩大待复核范围时，也要记录多出的人工复查量。
 - **区间边界与证据解释。** 事件匹配允许一定时间容差，适合评价事件是否被检出。若关注起止边界，应同时检查时间 Dice 和逐段时间线。共享电极的导联相关性、单条导联的高幅度和频谱突变都要结合前后背景解释。证据卡保留了支持复查的原值和模型解释。
 - **工具输出中断。** 五小时 R9700 知识库实验曾有一个片段因生成上限触发工具调用截断，原配置首轮完成十四段。对失败部分补跑后，再汇总十五段事件指标。复查同类失败时可先查工具调用是否闭合、候选编号是否在当前轮次允许范围内，以及该轮的输入输出预算。
-- **找不到依赖或模型。** 确认已经执行 `bootstrap.py`、`vendor/` 下的上游目录完整，并检查模型快照路径。若报 GPU 不可用，先在当前 Python 环境执行安装节里的 PyTorch 检查。预检依赖经过裁剪的输入清单，运行 `check_v2.py` 前应完成数据准备。
+- **找不到依赖或模型。** 在仓库根目录执行 `python -m eeg_demo.preparation.bootstrap`，确认 `vendor/` 下的上游目录完整，并检查模型快照路径。若报 GPU 不可用，先在当前 Python 环境执行安装节里的 PyTorch 检查。预检依赖经过裁剪的输入清单，请先执行 `python -m eeg_demo.preparation.prepare_v2`，再运行 `python -m eeg_demo.evaluation.check_v2`。
 - **旧产物与新产物混在一起。** 每次推理选新的输出目录。先核对 `runs.json` 中的完成状态和输入片段数，再读取评分。使用 HTML 回放时保持相对目录结构，或直接打开已有输出的 Notebook。
 
 <a name="sources"></a>
 
 ## 数据、模型与授权
 
-- 数据来自 [PhysioNet CHB-MIT][chbmit]，裁剪和复现清单见 `prepare_v2.py` 与 `results/manifest_v2.json`。
+- 数据来自 [PhysioNet CHB-MIT][chbmit]，裁剪和复现清单见 `eeg_demo/preparation/prepare_v2.py` 与 `results/manifest_v2.json`。
 - 工具运行循环参考 [EEGAgent][upstream]，事件匹配实现使用 [EEGAgentBench][benchmark]，上游版本在 `sources.json` 中固定。
 - 推理用 [Qwen3-8B][qwen]，权重版本以 `model_source.json` 为准。仓库的 MIT 许可覆盖本项目的适配代码，数据、权重与上游代码分别遵循其来源的授权条款。
 

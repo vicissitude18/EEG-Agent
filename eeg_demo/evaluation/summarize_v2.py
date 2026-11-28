@@ -1,6 +1,6 @@
 """Create a concise results handoff from the corrected saved runs."""
 import json
-from paths import ROOT
+from eeg_demo.paths import ROOT
 def main():
     s=json.loads((ROOT/'results/final/score.json').read_text());e=json.loads((ROOT/'results/final/environment.json').read_text());base=json.loads((ROOT/'results/fixed/score.json').read_text())
     q=s['inclusive_review_queue'];n=s['candidate_decisions']['uncertain'];stats=s['tool_statistics']

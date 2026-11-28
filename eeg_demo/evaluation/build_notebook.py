@@ -1,5 +1,5 @@
 import json
-from paths import ROOT
+from eeg_demo.paths import ROOT
 def main():
     cells=[]
     def add(kind,text):

@@ -3,7 +3,7 @@ Selection uses public annotations for stratification, never for inference.
 """
 import hashlib,json,shutil,urllib.request
 from pathlib import Path
-from paths import ROOT,dependencies,read_jsonl,save
+from eeg_demo.paths import ROOT,dependencies,read_jsonl,save
 REV='7df779ac14573a61be9eb29c6ba2f84bc890c0d0'
 PLAN=[('chb02_16+',2400),('chb03_01',1200),('chb05_06',0),('chb02_16+',0),('chb03_01',0),('chb05_06',1200)]
 def sha(p):

@@ -1,7 +1,7 @@
 """Independent annotation read, official event scorer, and selection-error audit."""
 import argparse,json
 from dataclasses import asdict
-from paths import ROOT,dependencies,read_jsonl,save
+from eeg_demo.paths import ROOT,dependencies,read_jsonl,save
 B=dependencies()/'EEGAgentBenchmark'
 from eeg_agent_bench.evaluators.event_based_f1 import score_event_based_record,metrics_from_event_counts,DEFAULT_EVENT_BASED_PARAMETERS
 from eeg_agent_bench.evaluators.seizure_event import temporal_dice

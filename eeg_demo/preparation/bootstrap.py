@@ -1,7 +1,7 @@
 """Download upstream code; do not redistribute unlicensed upstream source."""
 import subprocess
 from pathlib import Path
-from paths import ROOT,save
+from eeg_demo.paths import ROOT,save
 SOURCES={'EEGAgent':('rebootingLine','7ababeaeebe7a89db64eb443d25ddecc280210f0'),
  'EEGAgentBenchmark':('528why','279601a3b689437f2484f50b025ea0fefcbb83ef')}
 def main():
