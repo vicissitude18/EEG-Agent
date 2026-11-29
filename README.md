@@ -11,6 +11,7 @@
 
 ## 目录
 
+- [演示视频](#demo-video)
 - [系统架构](#architecture)
 - [仓库结构](#repository)
 - [安装](#installation)
@@ -21,6 +22,14 @@
 - [数据与模型](#sources)
 - [参考文献](#references)
 - [License](#license)
+
+<a name="demo-video"></a>
+
+## 演示视频
+
+[下载 SSH 全流程演示 MP4](docs/eeg-agent-4090d-ssh-demo.mp4?raw=true)（2 分 56 秒，中文字幕）
+
+在 RTX 4090 D 上通过 SSH 连接服务器，从克隆仓库、安装依赖和准备 Qwen3-8B，到对一段 20 分钟的公开脑电执行推理、查看预测和事件评分。演示复用了服务器上同版本的模型权重，片尾说明如何换成自己的 EDF。
 
 <a name="architecture"></a>
 
