@@ -2,7 +2,7 @@
 
 这是一个基于公开头皮脑电数据的课程实践 Demo。输入一段连续的多导联脑电，系统给出疑似发作的起止时刻、待复核区间和对应的信号证据。演示时，可以从时间线点开某个候选，查看波形幅度、频谱变化和导联间关系，再回到原始记录核对。
 
-系统自行实现候选筛选、局部信号测量、证据绑定和判定校验，复用 EEGAgent 的运行循环与工具分发机制。Qwen3-8B 接收由工具计算出的测量值，结合候选前后背景作出判断。离线评测沿用 EEGAgentBench T5 的事件匹配口径。
+系统实现候选筛选、局部信号测量、证据绑定和判定校验。Qwen3-8B 根据工具计算出的测量值和候选前后的脑电变化，判断区间是否疑似发作。
 
 | 版本范围 | 数据规模 | 可查看材料 |
 | --- | --- | --- |
@@ -18,7 +18,9 @@
 - [怎么看输出](#outputs)
 - [效果如何](#evaluation)
 - [已知问题与排错](#limitations)
-- [数据、模型与授权](#sources)
+- [数据与模型](#sources)
+- [参考文献](#references)
+- [License](#license)
 
 <a name="architecture"></a>
 
@@ -211,11 +213,23 @@ python -m eeg_demo.evaluation.render_v2 --output "$REVIEW_NAME"
 
 <a name="sources"></a>
 
-## 数据、模型与授权
+## 数据与模型
 
 - 数据来自 [PhysioNet CHB-MIT][chbmit]，裁剪和复现清单见 `eeg_demo/preparation/prepare_v2.py` 与 `results/manifest_v2.json`。
-- 工具运行循环参考 [EEGAgent][upstream]，事件匹配实现使用 [EEGAgentBench][benchmark]，上游版本在 `sources.json` 中固定。
-- 推理用 [Qwen3-8B][qwen]，权重版本以 `model_source.json` 为准。仓库的 MIT 许可覆盖本项目的适配代码，数据、权重与上游代码分别遵循其来源的授权条款。
+- 推理使用 [Qwen3-8B][qwen]，权重版本以 `model_source.json` 为准。
+
+<a name="references"></a>
+
+## 参考文献
+
+1. [EEGAgent][upstream]，项目与源码。
+2. [EEGAgentBench: Benchmarking LLM Agents on Short- and Long-Horizon EEG Analysis][benchmark-paper]，[项目与源码][benchmark]。
+
+<a name="license"></a>
+
+## License
+
+本仓库的项目代码采用 [MIT License](LICENSE)。第三方代码、数据和模型权重遵循各自的发布条款。
 
 [notebook]: https://github.com/vicissitude18/EEG-Agent/blob/04dff29ba64939493100fb259cb2376100fd140c/demo_v2.ipynb
 [original-results]: https://github.com/vicissitude18/EEG-Agent/blob/04dff29ba64939493100fb259cb2376100fd140c/结果与当前问题.md
@@ -226,4 +240,5 @@ python -m eeg_demo.evaluation.render_v2 --output "$REVIEW_NAME"
 [chbmit]: https://physionet.org/content/chbmit/1.0.0/
 [upstream]: https://github.com/rebootingLine/EEGAgent
 [benchmark]: https://github.com/528why/EEGAgentBenchmark
+[benchmark-paper]: https://arxiv.org/abs/2609.31632
 [qwen]: https://huggingface.co/Qwen/Qwen3-8B
