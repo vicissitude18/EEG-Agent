@@ -16,12 +16,11 @@
 - [系统架构](#architecture)
 - [仓库结构](#repository)
 - [安装](#installation)
-- [怎么跑](#usage)
-- [怎么看输出](#outputs)
-- [效果如何](#evaluation)
+- [运行说明](#usage)
+- [输出结果说明](#outputs)
+- [评测结果](#evaluation)
 - [已知问题与排错](#limitations)
 - [数据与模型](#sources)
-- [参考文献](#references)
 - [License](#license)
 
 <a name="demo-video"></a>
@@ -127,7 +126,7 @@ test -d "$MODEL_PATH" && printf '%s\n' "$MODEL_PATH"
 
 <a name="usage"></a>
 
-## 怎么跑
+## 运行说明
 
 ### 示例一 · 用 GPU 跑一段真实脑电
 
@@ -189,7 +188,7 @@ python -m eeg_demo.evaluation.render_v2 --output "$REVIEW_NAME"
 
 <a name="outputs"></a>
 
-## 怎么看输出
+## 输出结果说明
 
 | 文件 | 复查时看什么 |
 | --- | --- |
@@ -204,7 +203,7 @@ python -m eeg_demo.evaluation.render_v2 --output "$REVIEW_NAME"
 
 <a name="evaluation"></a>
 
-## 效果如何
+## 评测结果
 
 **公开六段演示。** 边界复核版完成了六段记录。严格疑似口径下，检出两次、误报两次、漏检一次。事件精确率为 **50.0%**，召回率为 **66.7%**，事件 F1 为 **57.1%**。可查看仓库随附的 [六段评分文件][public-score]。
 
