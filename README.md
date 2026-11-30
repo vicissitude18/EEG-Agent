@@ -240,10 +240,6 @@ python -m eeg_demo.evaluation.render_v2 --output "$REVIEW_NAME"
 
 <a name="references"></a>
 
-## 参考文献
-
-1. [EEGAgent][upstream]，项目与源码。
-2. [EEGAgentBench: Benchmarking LLM Agents on Short- and Long-Horizon EEG Analysis][benchmark-paper]，[项目与源码][benchmark]。
 
 <a name="license"></a>
 
