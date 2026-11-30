@@ -1,0 +1,5 @@
+{
+  "elapsed_seconds_sum": 291.082236289978,
+  "peak_torch_memory_bytes": 18171452416,
+  "scope": "First six cases of the same process, including peak allocated memory since model initialization"
+}

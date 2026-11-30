@@ -1,0 +1,140 @@
+[
+  {
+    "candidate_id": "C1",
+    "decision": "uncertain",
+    "onset_sec": 290.0,
+    "offset_sec": 310.0,
+    "temporal_evidence_id": "C1.temporal",
+    "spectral_evidence_id": "C1.spectral",
+    "cross_channel_evidence_id": "C1.cross_channel",
+    "temporal_reason": "The RMS_ratio_p95 (2.1157) and LL_ratio_p95 (1.2802) in the 290-310 sec interval show a notable increase compared to the adjacent before/after windows. However, the changes are not sustained or rhythmic, and the temporal evolution is not clearly supported by the measured time series.",
+    "spectral_reason": "The spectral analysis shows a shift in dominant frequency and peak fraction during the interval, but these changes are not consistent with a seizure. The spectral entropy and kurtosis values do not indicate a clear seizure-specific pattern. The changes are not sustained or rhythmic, and the spectral evidence does not support a seizure.",
+    "cross_channel_reason": "The cross-channel correlations during the interval show some increase, but the changes are not consistent with a seizure. The correlations are not sustained or rhythmic, and the cross-channel evidence does not support a seizure. Shared electrodes can inflate correlation, and the changes are not clearly supported by the measured time series.",
+    "evolution_supported": false,
+    "context_contrast": false,
+    "artifact_suspected": false,
+    "alternative_explanation": "The changes observed could be due to physiological activity or artifacts. The spectral and temporal changes are not clearly supported by the measured time series, and the evidence does not meet the minimum measurement support criteria. The candidate is uncertain due to the lack of clear seizure-specific evidence.",
+    "evidence_file": "C1_evidence.json",
+    "proposed_interval": [
+      290.0,
+      310.0
+    ],
+    "review_interval": [
+      230.0,
+      370.0
+    ],
+    "origin": "agent_added",
+    "measurement_support": {
+      "policy": {
+        "min_line_length_ratio": 2.0,
+        "min_rms_ratio": 1.5,
+        "min_changed_leads": 2,
+        "min_peak_fraction": 0.2,
+        "max_entropy": 0.85,
+        "min_consecutive_support_sec": 15.0,
+        "min_support_fraction": 0.2,
+        "minimum_model_interval_sec": 10.0
+      },
+      "meets_minimum_measurement_support": false,
+      "longest_support_run_sec": 0.0,
+      "total_support_sec": 0.0,
+      "support_fraction": 0.0,
+      "support_bins": [],
+      "allowed_decisions": [
+        "rejected",
+        "uncertain"
+      ],
+      "meaning": "A fixed engineering evidence-sufficiency check, not seizure truth. Passing does not establish a seizure; failure can occur in real focal/low-amplitude events. Rejected and uncertain candidates remain visible."
+    },
+    "raw_model_assessment": {
+      "candidate_id": "C1",
+      "decision": "uncertain",
+      "onset_sec": 290.0,
+      "offset_sec": 310.0,
+      "temporal_evidence_id": "C1.temporal",
+      "spectral_evidence_id": "C1.spectral",
+      "cross_channel_evidence_id": "C1.cross_channel",
+      "temporal_reason": "The RMS_ratio_p95 (2.1157) and LL_ratio_p95 (1.2802) in the 290-310 sec interval show a notable increase compared to the adjacent before/after windows. However, the changes are not sustained or rhythmic, and the temporal evolution is not clearly supported by the measured time series.",
+      "spectral_reason": "The spectral analysis shows a shift in dominant frequency and peak fraction during the interval, but these changes are not consistent with a seizure. The spectral entropy and kurtosis values do not indicate a clear seizure-specific pattern. The changes are not sustained or rhythmic, and the spectral evidence does not support a seizure.",
+      "cross_channel_reason": "The cross-channel correlations during the interval show some increase, but the changes are not consistent with a seizure. The correlations are not sustained or rhythmic, and the cross-channel evidence does not support a seizure. Shared electrodes can inflate correlation, and the changes are not clearly supported by the measured time series.",
+      "evolution_supported": false,
+      "context_contrast": false,
+      "artifact_suspected": false,
+      "alternative_explanation": "The changes observed could be due to physiological activity or artifacts. The spectral and temporal changes are not clearly supported by the measured time series, and the evidence does not meet the minimum measurement support criteria. The candidate is uncertain due to the lack of clear seizure-specific evidence."
+    },
+    "knowledge_card_ids": [
+      "K01",
+      "K02",
+      "K04"
+    ]
+  },
+  {
+    "candidate_id": "C2",
+    "decision": "uncertain",
+    "onset_sec": 990.0,
+    "offset_sec": 1010.0,
+    "temporal_evidence_id": "C2.temporal",
+    "spectral_evidence_id": "C2.spectral",
+    "cross_channel_evidence_id": "C2.cross_channel",
+    "temporal_reason": "The RMS ratio and line length ratio for the channels P7-O1, P8-O2, F3-C3, and P4-O2 show a notable increase during the interval 990-1010 seconds compared to the before and after intervals. For example, P7-O1's RMS ratio increased from 1.1456 to 1.126 and then decreased to 1.076, indicating a possible change in activity. Similarly, P8-O2's RMS ratio increased from 1.0939 to 1.0939 and then decreased to 1.076, suggesting a possible change in activity. However, the changes are not sustained or rhythmic, and the activity does not show a clear pattern of evolution.",
+    "spectral_reason": "The spectral analysis shows that during the interval 990-1010 seconds, the delta_rel and beta_rel values for the channels P7-O1, P8-O2, F3-C3, and P4-O2 are higher compared to the before and after intervals. For example, P7-O1's delta_rel increased from 0.1334 to 0.0909 and then decreased to 0.1872, indicating a possible change in activity. Similarly, P8-O2's delta_rel decreased from 0.0704 to 0.051 and then increased to 0.0778, suggesting a possible change in activity. However, the changes are not sustained or rhythmic, and the activity does not show a clear pattern of evolution.",
+    "cross_channel_reason": "The cross-channel analysis shows that the pairwise correlations between the channels P7-O1, P8-O2, F3-C3, and P4-O2 are relatively stable during the interval 990-1010 seconds compared to the before and after intervals. For example, the correlation between P7-O1 and P8-O2 increased slightly from 0.3534 to 0.3553 and then decreased to 0.2378, indicating a possible change in activity. However, the changes are not sustained or rhythmic, and the activity does not show a clear pattern of evolution.",
+    "evolution_supported": false,
+    "context_contrast": true,
+    "artifact_suspected": false,
+    "alternative_explanation": "The changes in RMS ratio, line length ratio, and spectral features could be due to physiological changes or artifacts. The activity does not show a clear pattern of evolution, and the changes are not sustained or rhythmic. Therefore, the evidence is not sufficient to confirm a seizure.",
+    "evidence_file": "C2_evidence.json",
+    "proposed_interval": [
+      990.0,
+      1010.0
+    ],
+    "review_interval": [
+      930.0,
+      1070.0
+    ],
+    "origin": "agent_added",
+    "measurement_support": {
+      "policy": {
+        "min_line_length_ratio": 2.0,
+        "min_rms_ratio": 1.5,
+        "min_changed_leads": 2,
+        "min_peak_fraction": 0.2,
+        "max_entropy": 0.85,
+        "min_consecutive_support_sec": 15.0,
+        "min_support_fraction": 0.2,
+        "minimum_model_interval_sec": 10.0
+      },
+      "meets_minimum_measurement_support": false,
+      "longest_support_run_sec": 0.0,
+      "total_support_sec": 0.0,
+      "support_fraction": 0.0,
+      "support_bins": [],
+      "allowed_decisions": [
+        "rejected",
+        "uncertain"
+      ],
+      "meaning": "A fixed engineering evidence-sufficiency check, not seizure truth. Passing does not establish a seizure; failure can occur in real focal/low-amplitude events. Rejected and uncertain candidates remain visible."
+    },
+    "raw_model_assessment": {
+      "candidate_id": "C2",
+      "decision": "uncertain",
+      "onset_sec": 990.0,
+      "offset_sec": 1010.0,
+      "temporal_evidence_id": "C2.temporal",
+      "spectral_evidence_id": "C2.spectral",
+      "cross_channel_evidence_id": "C2.cross_channel",
+      "temporal_reason": "The RMS ratio and line length ratio for the channels P7-O1, P8-O2, F3-C3, and P4-O2 show a notable increase during the interval 990-1010 seconds compared to the before and after intervals. For example, P7-O1's RMS ratio increased from 1.1456 to 1.126 and then decreased to 1.076, indicating a possible change in activity. Similarly, P8-O2's RMS ratio increased from 1.0939 to 1.0939 and then decreased to 1.076, suggesting a possible change in activity. However, the changes are not sustained or rhythmic, and the activity does not show a clear pattern of evolution.",
+      "spectral_reason": "The spectral analysis shows that during the interval 990-1010 seconds, the delta_rel and beta_rel values for the channels P7-O1, P8-O2, F3-C3, and P4-O2 are higher compared to the before and after intervals. For example, P7-O1's delta_rel increased from 0.1334 to 0.0909 and then decreased to 0.1872, indicating a possible change in activity. Similarly, P8-O2's delta_rel decreased from 0.0704 to 0.051 and then increased to 0.0778, suggesting a possible change in activity. However, the changes are not sustained or rhythmic, and the activity does not show a clear pattern of evolution.",
+      "cross_channel_reason": "The cross-channel analysis shows that the pairwise correlations between the channels P7-O1, P8-O2, F3-C3, and P4-O2 are relatively stable during the interval 990-1010 seconds compared to the before and after intervals. For example, the correlation between P7-O1 and P8-O2 increased slightly from 0.3534 to 0.3553 and then decreased to 0.2378, indicating a possible change in activity. However, the changes are not sustained or rhythmic, and the activity does not show a clear pattern of evolution.",
+      "evolution_supported": false,
+      "context_contrast": true,
+      "artifact_suspected": false,
+      "alternative_explanation": "The changes in RMS ratio, line length ratio, and spectral features could be due to physiological changes or artifacts. The activity does not show a clear pattern of evolution, and the changes are not sustained or rhythmic. Therefore, the evidence is not sufficient to confirm a seizure."
+    },
+    "knowledge_card_ids": [
+      "K01",
+      "K02",
+      "K04"
+    ]
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "method": "Treat each original fixed-rule screening interval as a positive prediction without editing its bounds.",
+  "prediction_inputs": {
+    "results/fixed/case_01/scan.json": "784815830d0ae321605b22e9f78371b06b1e7c92101a79f490ede0f4846da4e6",
+    "results/fixed/case_02/scan.json": "69db2d97a562a3c56962ef27b57ab1550477a8903c4e8ca8897d3224fe57ff3d",
+    "results/fixed/case_03/scan.json": "bae1e2b7498a833e41b0a320e9f89a7893b0953cd1085479e0db8de52bc6f522",
+    "results/fixed/case_04/scan.json": "976077f18c316381edb8021c0759c10f5608ea8dcfeab74f4cb2ebe901caf9f0",
+    "results/fixed/case_05/scan.json": "e7d44d9da913de44e9dd3dcea2d137a46f60decf34208b5586d5251be5e880ae",
+    "results/fixed/case_06/scan.json": "e1fec6f832c2af788d84780e2ea37b7cd14e771819051c0bdba2c6f18e4a82f7",
+    "results/fixed/case_07/scan.json": "5f6adac4264d0c7e0cb2ec59e219343883b4d7890e7db3d3c4281c5de484640f",
+    "results/fixed/case_08/scan.json": "a0683fd0f955679a3b61b06bfef71639f1bd6f6d5983a597a34b8e2f5c6d18ea",
+    "results/fixed/case_09/scan.json": "58d63a9aeab26f4d609cf76cbc60d585d994e4e8d51921bd50e89a765072ca4d",
+    "results/fixed/case_10/scan.json": "2b7c85566d6b312d5345ff635ffefaf40e1efb5055af11cada498df4569bd417",
+    "results/fixed/case_11/scan.json": "f736b10d2570375cb5303bfd265159a451c4c1d3202a5c72ca5afbc3ef2a027d",
+    "results/fixed/case_12/scan.json": "22fa57fa1ac197a89f17213cc4aa7de65d5e3b8c6c52e9a41dabb3b4b0c6c492",
+    "results/fixed/case_13/scan.json": "95d421eb4c3127dea50bc42a7ff4789f5f017b33c6cd1dc08d5425e33a0fb029",
+    "results/fixed/case_14/scan.json": "4e1af16dc3c4a378602965472bcc2963f537d9d9a7fe2974cf275867c3feb50a",
+    "results/fixed/case_15/scan.json": "9eeb16160f078997b5d7072afff6ad36107071cf30c19c0aaf8c495a0f7d4845"
+  },
+  "manifest_sha256": "a4623d04cc970d69d51f45923803b4d5fd050022320449dc8bac673004a597c7",
+  "scorer_sha256": "4349ad7df341ae8395879b54dfee41c527096253688724f0fcdfd7fe612581de",
+  "predictions_saved_before_loading_reference_annotations": true
+}

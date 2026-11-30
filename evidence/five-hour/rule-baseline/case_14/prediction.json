@@ -1,0 +1,86 @@
+{
+  "seizure_events": [
+    {
+      "candidate_id": "C1",
+      "onset_sec": 0.0,
+      "offset_sec": 35.0
+    },
+    {
+      "candidate_id": "C2",
+      "onset_sec": 380.0,
+      "offset_sec": 435.0
+    },
+    {
+      "candidate_id": "C3",
+      "onset_sec": 770.0,
+      "offset_sec": 825.0
+    },
+    {
+      "candidate_id": "C4",
+      "onset_sec": 1010.0,
+      "offset_sec": 1055.0
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "C1",
+      "onset_sec": 0.0,
+      "offset_sec": 35.0,
+      "origin": "fixed_broad_change_screen",
+      "decision": "suspected",
+      "proposed_interval": [
+        0.0,
+        35.0
+      ],
+      "review_interval": [
+        0.0,
+        35.0
+      ]
+    },
+    {
+      "candidate_id": "C2",
+      "onset_sec": 380.0,
+      "offset_sec": 435.0,
+      "origin": "fixed_broad_change_screen",
+      "decision": "suspected",
+      "proposed_interval": [
+        380.0,
+        435.0
+      ],
+      "review_interval": [
+        380.0,
+        435.0
+      ]
+    },
+    {
+      "candidate_id": "C3",
+      "onset_sec": 770.0,
+      "offset_sec": 825.0,
+      "origin": "fixed_broad_change_screen",
+      "decision": "suspected",
+      "proposed_interval": [
+        770.0,
+        825.0
+      ],
+      "review_interval": [
+        770.0,
+        825.0
+      ]
+    },
+    {
+      "candidate_id": "C4",
+      "onset_sec": 1010.0,
+      "offset_sec": 1055.0,
+      "origin": "fixed_broad_change_screen",
+      "decision": "suspected",
+      "proposed_interval": [
+        1010.0,
+        1055.0
+      ],
+      "review_interval": [
+        1010.0,
+        1055.0
+      ]
+    }
+  ]
+}

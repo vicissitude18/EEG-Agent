@@ -1,0 +1,1465 @@
+{
+  "clips": 15,
+  "subjects": 12,
+  "hours": 5,
+  "paired_source_identity_verified": true,
+  "stages": {
+    "fixed": {
+      "scopes": {
+        "first_2h": {
+          "r9700": {
+            "clips": 6,
+            "completed": 6,
+            "hours": 2.0,
+            "tp": 2,
+            "fp": 2,
+            "fn": 1,
+            "precision": 0.5,
+            "recall": 0.6666666666666666,
+            "f1": 0.5714285714285714,
+            "fp_per_hour": 1.0,
+            "dice_s_positive_clips": 0.3967371153133111,
+            "elapsed_seconds_sum": 572.2775173187256,
+            "tool_statistics": {
+              "tool_dispatches": 34,
+              "measurements_executed": 28,
+              "cache_hits": 0,
+              "invalid_calls": 0,
+              "submission_rejections": 0
+            },
+            "candidate_coverage": {
+              "hits": 3,
+              "reference_events": 3
+            },
+            "review_queue": {
+              "tp": 3,
+              "fp": 11,
+              "fn": 0
+            }
+          },
+          "4090d": {
+            "clips": 6,
+            "completed": 6,
+            "hours": 2.0,
+            "tp": 2,
+            "fp": 2,
+            "fn": 1,
+            "precision": 0.5,
+            "recall": 0.6666666666666666,
+            "f1": 0.5714285714285714,
+            "fp_per_hour": 1.0,
+            "dice_s_positive_clips": 0.3967371153133111,
+            "elapsed_seconds_sum": 298.30108618736267,
+            "tool_statistics": {
+              "tool_dispatches": 34,
+              "measurements_executed": 28,
+              "cache_hits": 0,
+              "invalid_calls": 0,
+              "submission_rejections": 0
+            },
+            "candidate_coverage": {
+              "hits": 3,
+              "reference_events": 3
+            },
+            "review_queue": {
+              "tp": 3,
+              "fp": 11,
+              "fn": 0
+            }
+          },
+          "time_ratio_r9700_over_4090d": 1.9184560292190105
+        },
+        "extra_3h": {
+          "r9700": {
+            "clips": 9,
+            "completed": 9,
+            "hours": 3.0,
+            "tp": 2,
+            "fp": 2,
+            "fn": 2,
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "fp_per_hour": 0.6666666666666666,
+            "dice_s_positive_clips": 0.2966026211986258,
+            "elapsed_seconds_sum": 942.0245616436005,
+            "tool_statistics": {
+              "tool_dispatches": 57,
+              "measurements_executed": 47,
+              "cache_hits": 0,
+              "invalid_calls": 1,
+              "submission_rejections": 0
+            },
+            "candidate_coverage": {
+              "hits": 3,
+              "reference_events": 4
+            },
+            "review_queue": {
+              "tp": 3,
+              "fp": 21,
+              "fn": 1
+            }
+          },
+          "4090d": {
+            "clips": 9,
+            "completed": 9,
+            "hours": 3.0,
+            "tp": 2,
+            "fp": 2,
+            "fn": 2,
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "fp_per_hour": 0.6666666666666666,
+            "dice_s_positive_clips": 0.2966026211986258,
+            "elapsed_seconds_sum": 476.85541892051697,
+            "tool_statistics": {
+              "tool_dispatches": 56,
+              "measurements_executed": 46,
+              "cache_hits": 0,
+              "invalid_calls": 1,
+              "submission_rejections": 0
+            },
+            "candidate_coverage": {
+              "hits": 3,
+              "reference_events": 4
+            },
+            "review_queue": {
+              "tp": 3,
+              "fp": 21,
+              "fn": 1
+            }
+          },
+          "time_ratio_r9700_over_4090d": 1.9754930410062481
+        },
+        "all_5h": {
+          "r9700": {
+            "clips": 15,
+            "completed": 15,
+            "hours": 5.0,
+            "tp": 4,
+            "fp": 4,
+            "fn": 3,
+            "precision": 0.5,
+            "recall": 0.5714285714285714,
+            "f1": 0.5333333333333333,
+            "fp_per_hour": 0.8,
+            "dice_s_positive_clips": 0.33951740439063377,
+            "elapsed_seconds_sum": 1514.302078962326,
+            "tool_statistics": {
+              "tool_dispatches": 91,
+              "measurements_executed": 75,
+              "cache_hits": 0,
+              "invalid_calls": 1,
+              "submission_rejections": 0
+            },
+            "candidate_coverage": {
+              "hits": 6,
+              "reference_events": 7
+            },
+            "review_queue": {
+              "tp": 6,
+              "fp": 32,
+              "fn": 1
+            }
+          },
+          "4090d": {
+            "clips": 15,
+            "completed": 15,
+            "hours": 5.0,
+            "tp": 4,
+            "fp": 4,
+            "fn": 3,
+            "precision": 0.5,
+            "recall": 0.5714285714285714,
+            "f1": 0.5333333333333333,
+            "fp_per_hour": 0.8,
+            "dice_s_positive_clips": 0.33951740439063377,
+            "elapsed_seconds_sum": 775.1565051078796,
+            "tool_statistics": {
+              "tool_dispatches": 90,
+              "measurements_executed": 74,
+              "cache_hits": 0,
+              "invalid_calls": 1,
+              "submission_rejections": 0
+            },
+            "candidate_coverage": {
+              "hits": 6,
+              "reference_events": 7
+            },
+            "review_queue": {
+              "tp": 6,
+              "fp": 32,
+              "fn": 1
+            }
+          },
+          "time_ratio_r9700_over_4090d": 1.9535436637425605
+        }
+      },
+      "cases": [
+        {
+          "case": 1,
+          "subject": "chb02",
+          "reference_events": [
+            [
+              572.0,
+              653.0
+            ]
+          ],
+          "r9700": [],
+          "4090d": [],
+          "equal": true,
+          "r9700_score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "4090d_score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          }
+        },
+        {
+          "case": 2,
+          "subject": "chb03",
+          "reference_events": [],
+          "r9700": [],
+          "4090d": [],
+          "equal": true,
+          "r9700_score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "4090d_score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        {
+          "case": 3,
+          "subject": "chb05",
+          "reference_events": [
+            [
+              417.0,
+              532.0
+            ]
+          ],
+          "r9700": [
+            [
+              195.0,
+              235.0
+            ],
+            [
+              410.0,
+              565.0
+            ]
+          ],
+          "4090d": [
+            [
+              195.0,
+              235.0
+            ],
+            [
+              410.0,
+              565.0
+            ]
+          ],
+          "equal": true,
+          "r9700_score": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "4090d_score": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          }
+        },
+        {
+          "case": 4,
+          "subject": "chb02",
+          "reference_events": [],
+          "r9700": [],
+          "4090d": [],
+          "equal": true,
+          "r9700_score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "4090d_score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        {
+          "case": 5,
+          "subject": "chb03",
+          "reference_events": [
+            [
+              362.0,
+              414.0
+            ]
+          ],
+          "r9700": [
+            [
+              350.0,
+              530.0
+            ]
+          ],
+          "4090d": [
+            [
+              350.0,
+              530.0
+            ]
+          ],
+          "equal": true,
+          "r9700_score": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "4090d_score": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        {
+          "case": 6,
+          "subject": "chb05",
+          "reference_events": [],
+          "r9700": [
+            [
+              1130.0,
+              1200.0
+            ]
+          ],
+          "4090d": [
+            [
+              1130.0,
+              1200.0
+            ]
+          ],
+          "equal": true,
+          "r9700_score": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "4090d_score": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          }
+        },
+        {
+          "case": 7,
+          "subject": "chb01",
+          "reference_events": [
+            [
+              596.0,
+              636.0
+            ]
+          ],
+          "r9700": [
+            [
+              585.0,
+              690.0
+            ]
+          ],
+          "4090d": [
+            [
+              585.0,
+              690.0
+            ]
+          ],
+          "equal": true,
+          "r9700_score": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "4090d_score": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        {
+          "case": 8,
+          "subject": "chb04",
+          "reference_events": [
+            [
+              604.0,
+              653.0
+            ]
+          ],
+          "r9700": [
+            [
+              0.0,
+              180.0
+            ]
+          ],
+          "4090d": [
+            [
+              0.0,
+              180.0
+            ]
+          ],
+          "equal": true,
+          "r9700_score": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1
+          },
+          "4090d_score": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1
+          }
+        },
+        {
+          "case": 9,
+          "subject": "chb06",
+          "reference_events": [
+            [
+              524.0,
+              538.0
+            ]
+          ],
+          "r9700": [],
+          "4090d": [],
+          "equal": true,
+          "r9700_score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "4090d_score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          }
+        },
+        {
+          "case": 10,
+          "subject": "chb07",
+          "reference_events": [
+            [
+              120.0,
+              206.0
+            ]
+          ],
+          "r9700": [
+            [
+              100.0,
+              230.0
+            ],
+            [
+              1100.0,
+              1155.0
+            ]
+          ],
+          "4090d": [
+            [
+              100.0,
+              230.0
+            ],
+            [
+              1100.0,
+              1155.0
+            ]
+          ],
+          "equal": true,
+          "r9700_score": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "4090d_score": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          }
+        },
+        {
+          "case": 11,
+          "subject": "chb08",
+          "reference_events": [],
+          "r9700": [],
+          "4090d": [],
+          "equal": true,
+          "r9700_score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "4090d_score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        {
+          "case": 12,
+          "subject": "chb09",
+          "reference_events": [],
+          "r9700": [],
+          "4090d": [],
+          "equal": true,
+          "r9700_score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "4090d_score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        {
+          "case": 13,
+          "subject": "chb10",
+          "reference_events": [],
+          "r9700": [],
+          "4090d": [],
+          "equal": true,
+          "r9700_score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "4090d_score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        {
+          "case": 14,
+          "subject": "chb11",
+          "reference_events": [],
+          "r9700": [],
+          "4090d": [],
+          "equal": true,
+          "r9700_score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "4090d_score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        {
+          "case": 15,
+          "subject": "chb12",
+          "reference_events": [],
+          "r9700": [],
+          "4090d": [],
+          "equal": true,
+          "r9700_score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "4090d_score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      ],
+      "r9700_sessions": [
+        {
+          "model": "Qwen3-8B",
+          "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+          "gpu": "AMD Radeon AI PRO R9700",
+          "torch": "2.9.1+rocm7.13.0",
+          "model_load_seconds": 77.5679361820221,
+          "max_rounds": 24,
+          "inherited_run": true,
+          "schema_alias_fix": true,
+          "guarded": true,
+          "max_new_tokens": 768,
+          "max_context_tokens": 24576,
+          "code_sha256": {
+            "run_v2.py": "fec5a74f089e6ada7ba1f9b7c340c77cbde31a9f751382244c9c80263d88a8e6",
+            "evidence_tools.py": "7bb44c4ddcae293ece2e9287f40a4254449c1aa221c779c66225da838e3c2383",
+            "local_qwen.py": "b16f11908cbc4866add2f4d03b7e13bed4ffe2502e11664ec880090773bf7857",
+            "support_policy.py": "124db5c5e9ec858ee75d6356c69238842a93da278eacd3f5cd312c5f9a39d0e0",
+            "schema_utils.py": "c55307f9405411db695704b7b665446261087764daa7a8ac182fc544db8786bd"
+          },
+          "baseline_comparison": false,
+          "policy": "Full numerical scan + fixed broad change seeds + 0-2 agent additions; mandatory local three-family evidence; bounded stage memory. Optional numeric evidence-sufficiency gate retains weak positives as uncertain.",
+          "analysis_seconds": 572.2883770465851,
+          "peak_torch_memory_bytes": 18242205696
+        },
+        {
+          "model": "Qwen3-8B",
+          "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+          "gpu": "AMD Radeon AI PRO R9700",
+          "torch": "2.9.1+rocm7.13.0",
+          "model_load_seconds": 77.4651448726654,
+          "max_rounds": 24,
+          "inherited_run": true,
+          "schema_alias_fix": true,
+          "guarded": true,
+          "max_new_tokens": 768,
+          "max_context_tokens": 24576,
+          "code_sha256": {
+            "run_v2.py": "fec5a74f089e6ada7ba1f9b7c340c77cbde31a9f751382244c9c80263d88a8e6",
+            "evidence_tools.py": "7bb44c4ddcae293ece2e9287f40a4254449c1aa221c779c66225da838e3c2383",
+            "local_qwen.py": "b16f11908cbc4866add2f4d03b7e13bed4ffe2502e11664ec880090773bf7857",
+            "support_policy.py": "124db5c5e9ec858ee75d6356c69238842a93da278eacd3f5cd312c5f9a39d0e0",
+            "schema_utils.py": "c55307f9405411db695704b7b665446261087764daa7a8ac182fc544db8786bd"
+          },
+          "baseline_comparison": false,
+          "policy": "Full numerical scan + fixed broad change seeds + 0-2 agent additions; mandatory local three-family evidence; bounded stage memory. Optional numeric evidence-sufficiency gate retains weak positives as uncertain.",
+          "analysis_seconds": 942.0459051132202,
+          "peak_torch_memory_bytes": 18246787584
+        }
+      ],
+      "4090d_session": {
+        "model": "Qwen3-8B",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "gpu": "NVIDIA GeForce RTX 4090 D",
+        "torch": "2.9.1+cu128",
+        "model_load_seconds": 24.88509440422058,
+        "max_rounds": 24,
+        "inherited_run": true,
+        "schema_alias_fix": true,
+        "guarded": true,
+        "max_new_tokens": 768,
+        "max_context_tokens": 24576,
+        "code_sha256": {
+          "run_v2.py": "fec5a74f089e6ada7ba1f9b7c340c77cbde31a9f751382244c9c80263d88a8e6",
+          "evidence_tools.py": "7bb44c4ddcae293ece2e9287f40a4254449c1aa221c779c66225da838e3c2383",
+          "local_qwen.py": "b16f11908cbc4866add2f4d03b7e13bed4ffe2502e11664ec880090773bf7857",
+          "support_policy.py": "124db5c5e9ec858ee75d6356c69238842a93da278eacd3f5cd312c5f9a39d0e0",
+          "schema_utils.py": "c55307f9405411db695704b7b665446261087764daa7a8ac182fc544db8786bd"
+        },
+        "baseline_comparison": false,
+        "policy": "Full numerical scan + fixed broad change seeds + 0-2 agent additions; mandatory local three-family evidence; bounded stage memory. Optional numeric evidence-sufficiency gate retains weak positives as uncertain.",
+        "analysis_seconds": 775.1837430000305,
+        "peak_torch_memory_bytes": 18176334848
+      },
+      "generation": {
+        "r9700_first": {
+          "calls": 62,
+          "input_tokens": 172443,
+          "output_tokens": 11884,
+          "generation_seconds": 567.1553826332092,
+          "output_tokens_per_generation_second": 20.953693403780356
+        },
+        "r9700_extra": {
+          "calls": 104,
+          "input_tokens": 285558,
+          "output_tokens": 19685,
+          "generation_seconds": 932.7574095726013,
+          "output_tokens_per_generation_second": 21.104093945519942
+        },
+        "4090d_all": {
+          "calls": 164,
+          "input_tokens": 452906,
+          "output_tokens": 31673,
+          "generation_seconds": 767.4682483673096,
+          "output_tokens_per_generation_second": 41.269459769026604
+        }
+      }
+    },
+    "final": {
+      "scopes": {
+        "first_2h": {
+          "r9700": {
+            "clips": 6,
+            "completed": 6,
+            "hours": 2.0,
+            "tp": 2,
+            "fp": 2,
+            "fn": 1,
+            "precision": 0.5,
+            "recall": 0.6666666666666666,
+            "f1": 0.5714285714285714,
+            "fp_per_hour": 1.0,
+            "dice_s_positive_clips": 0.3967371153133111,
+            "elapsed_seconds_sum": 654.4790177345276,
+            "tool_statistics": {
+              "tool_dispatches": 34,
+              "measurements_executed": 28,
+              "cache_hits": 0,
+              "invalid_calls": 0,
+              "submission_rejections": 0
+            },
+            "candidate_coverage": {
+              "hits": 3,
+              "reference_events": 3
+            },
+            "review_queue": {
+              "tp": 3,
+              "fp": 11,
+              "fn": 0
+            }
+          },
+          "4090d": {
+            "clips": 6,
+            "completed": 6,
+            "hours": 2.0,
+            "tp": 2,
+            "fp": 2,
+            "fn": 1,
+            "precision": 0.5,
+            "recall": 0.6666666666666666,
+            "f1": 0.5714285714285714,
+            "fp_per_hour": 1.0,
+            "dice_s_positive_clips": 0.3967371153133111,
+            "elapsed_seconds_sum": 332.32148933410645,
+            "tool_statistics": {
+              "tool_dispatches": 34,
+              "measurements_executed": 28,
+              "cache_hits": 0,
+              "invalid_calls": 0,
+              "submission_rejections": 0
+            },
+            "candidate_coverage": {
+              "hits": 3,
+              "reference_events": 3
+            },
+            "review_queue": {
+              "tp": 3,
+              "fp": 11,
+              "fn": 0
+            }
+          },
+          "time_ratio_r9700_over_4090d": 1.9694152762914867
+        },
+        "extra_3h": {
+          "r9700": {
+            "clips": 9,
+            "completed": 9,
+            "hours": 3.0,
+            "tp": 2,
+            "fp": 2,
+            "fn": 2,
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "fp_per_hour": 0.6666666666666666,
+            "dice_s_positive_clips": 0.2966026211986258,
+            "elapsed_seconds_sum": 990.5161156654358,
+            "tool_statistics": {
+              "tool_dispatches": 57,
+              "measurements_executed": 47,
+              "cache_hits": 0,
+              "invalid_calls": 1,
+              "submission_rejections": 0
+            },
+            "candidate_coverage": {
+              "hits": 3,
+              "reference_events": 4
+            },
+            "review_queue": {
+              "tp": 3,
+              "fp": 22,
+              "fn": 1
+            }
+          },
+          "4090d": {
+            "clips": 9,
+            "completed": 9,
+            "hours": 3.0,
+            "tp": 2,
+            "fp": 2,
+            "fn": 2,
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "fp_per_hour": 0.6666666666666666,
+            "dice_s_positive_clips": 0.2966026211986258,
+            "elapsed_seconds_sum": 504.42151856422424,
+            "tool_statistics": {
+              "tool_dispatches": 56,
+              "measurements_executed": 46,
+              "cache_hits": 0,
+              "invalid_calls": 1,
+              "submission_rejections": 0
+            },
+            "candidate_coverage": {
+              "hits": 3,
+              "reference_events": 4
+            },
+            "review_queue": {
+              "tp": 3,
+              "fp": 22,
+              "fn": 1
+            }
+          },
+          "time_ratio_r9700_over_4090d": 1.963667447187467
+        },
+        "all_5h": {
+          "r9700": {
+            "clips": 15,
+            "completed": 15,
+            "hours": 5.0,
+            "tp": 4,
+            "fp": 4,
+            "fn": 3,
+            "precision": 0.5,
+            "recall": 0.5714285714285714,
+            "f1": 0.5333333333333333,
+            "fp_per_hour": 0.8,
+            "dice_s_positive_clips": 0.33951740439063377,
+            "elapsed_seconds_sum": 1644.9951333999634,
+            "tool_statistics": {
+              "tool_dispatches": 91,
+              "measurements_executed": 75,
+              "cache_hits": 0,
+              "invalid_calls": 1,
+              "submission_rejections": 0
+            },
+            "candidate_coverage": {
+              "hits": 6,
+              "reference_events": 7
+            },
+            "review_queue": {
+              "tp": 6,
+              "fp": 33,
+              "fn": 1
+            }
+          },
+          "4090d": {
+            "clips": 15,
+            "completed": 15,
+            "hours": 5.0,
+            "tp": 4,
+            "fp": 4,
+            "fn": 3,
+            "precision": 0.5,
+            "recall": 0.5714285714285714,
+            "f1": 0.5333333333333333,
+            "fp_per_hour": 0.8,
+            "dice_s_positive_clips": 0.33951740439063377,
+            "elapsed_seconds_sum": 836.7430078983307,
+            "tool_statistics": {
+              "tool_dispatches": 90,
+              "measurements_executed": 74,
+              "cache_hits": 0,
+              "invalid_calls": 1,
+              "submission_rejections": 0
+            },
+            "candidate_coverage": {
+              "hits": 6,
+              "reference_events": 7
+            },
+            "review_queue": {
+              "tp": 6,
+              "fp": 33,
+              "fn": 1
+            }
+          },
+          "time_ratio_r9700_over_4090d": 1.965950259365466
+        }
+      },
+      "cases": [
+        {
+          "case": 1,
+          "subject": "chb02",
+          "reference_events": [
+            [
+              572.0,
+              653.0
+            ]
+          ],
+          "r9700": [],
+          "4090d": [],
+          "equal": true,
+          "r9700_score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "4090d_score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          }
+        },
+        {
+          "case": 2,
+          "subject": "chb03",
+          "reference_events": [],
+          "r9700": [],
+          "4090d": [],
+          "equal": true,
+          "r9700_score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "4090d_score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        {
+          "case": 3,
+          "subject": "chb05",
+          "reference_events": [
+            [
+              417.0,
+              532.0
+            ]
+          ],
+          "r9700": [
+            [
+              195.0,
+              235.0
+            ],
+            [
+              410.0,
+              565.0
+            ]
+          ],
+          "4090d": [
+            [
+              195.0,
+              235.0
+            ],
+            [
+              410.0,
+              565.0
+            ]
+          ],
+          "equal": true,
+          "r9700_score": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "4090d_score": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          }
+        },
+        {
+          "case": 4,
+          "subject": "chb02",
+          "reference_events": [],
+          "r9700": [],
+          "4090d": [],
+          "equal": true,
+          "r9700_score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "4090d_score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        {
+          "case": 5,
+          "subject": "chb03",
+          "reference_events": [
+            [
+              362.0,
+              414.0
+            ]
+          ],
+          "r9700": [
+            [
+              350.0,
+              530.0
+            ]
+          ],
+          "4090d": [
+            [
+              350.0,
+              530.0
+            ]
+          ],
+          "equal": true,
+          "r9700_score": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "4090d_score": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        {
+          "case": 6,
+          "subject": "chb05",
+          "reference_events": [],
+          "r9700": [
+            [
+              1130.0,
+              1200.0
+            ]
+          ],
+          "4090d": [
+            [
+              1130.0,
+              1200.0
+            ]
+          ],
+          "equal": true,
+          "r9700_score": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "4090d_score": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          }
+        },
+        {
+          "case": 7,
+          "subject": "chb01",
+          "reference_events": [
+            [
+              596.0,
+              636.0
+            ]
+          ],
+          "r9700": [
+            [
+              585.0,
+              690.0
+            ]
+          ],
+          "4090d": [
+            [
+              585.0,
+              690.0
+            ]
+          ],
+          "equal": true,
+          "r9700_score": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "4090d_score": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        {
+          "case": 8,
+          "subject": "chb04",
+          "reference_events": [
+            [
+              604.0,
+              653.0
+            ]
+          ],
+          "r9700": [
+            [
+              0.0,
+              180.0
+            ]
+          ],
+          "4090d": [
+            [
+              0.0,
+              180.0
+            ]
+          ],
+          "equal": true,
+          "r9700_score": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1
+          },
+          "4090d_score": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1
+          }
+        },
+        {
+          "case": 9,
+          "subject": "chb06",
+          "reference_events": [
+            [
+              524.0,
+              538.0
+            ]
+          ],
+          "r9700": [],
+          "4090d": [],
+          "equal": true,
+          "r9700_score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "4090d_score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          }
+        },
+        {
+          "case": 10,
+          "subject": "chb07",
+          "reference_events": [
+            [
+              120.0,
+              206.0
+            ]
+          ],
+          "r9700": [
+            [
+              100.0,
+              230.0
+            ],
+            [
+              1100.0,
+              1155.0
+            ]
+          ],
+          "4090d": [
+            [
+              100.0,
+              230.0
+            ],
+            [
+              1100.0,
+              1155.0
+            ]
+          ],
+          "equal": true,
+          "r9700_score": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "4090d_score": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          }
+        },
+        {
+          "case": 11,
+          "subject": "chb08",
+          "reference_events": [],
+          "r9700": [],
+          "4090d": [],
+          "equal": true,
+          "r9700_score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "4090d_score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        {
+          "case": 12,
+          "subject": "chb09",
+          "reference_events": [],
+          "r9700": [],
+          "4090d": [],
+          "equal": true,
+          "r9700_score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "4090d_score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        {
+          "case": 13,
+          "subject": "chb10",
+          "reference_events": [],
+          "r9700": [],
+          "4090d": [],
+          "equal": true,
+          "r9700_score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "4090d_score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        {
+          "case": 14,
+          "subject": "chb11",
+          "reference_events": [],
+          "r9700": [],
+          "4090d": [],
+          "equal": true,
+          "r9700_score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "4090d_score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        {
+          "case": 15,
+          "subject": "chb12",
+          "reference_events": [],
+          "r9700": [],
+          "4090d": [],
+          "equal": true,
+          "r9700_score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "4090d_score": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      ],
+      "r9700_sessions": [
+        {
+          "model": "Qwen3-8B",
+          "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+          "gpu": "AMD Radeon AI PRO R9700",
+          "torch": "2.9.1+rocm7.13.0",
+          "model_load_seconds": 155.16453051567078,
+          "max_rounds": 24,
+          "inherited_run": true,
+          "schema_alias_fix": true,
+          "guarded": true,
+          "max_new_tokens": 768,
+          "max_context_tokens": 24576,
+          "code_sha256": {
+            "run_v2.py": "fec5a74f089e6ada7ba1f9b7c340c77cbde31a9f751382244c9c80263d88a8e6",
+            "evidence_tools.py": "7bb44c4ddcae293ece2e9287f40a4254449c1aa221c779c66225da838e3c2383",
+            "local_qwen.py": "b16f11908cbc4866add2f4d03b7e13bed4ffe2502e11664ec880090773bf7857",
+            "support_policy.py": "124db5c5e9ec858ee75d6356c69238842a93da278eacd3f5cd312c5f9a39d0e0",
+            "schema_utils.py": "c55307f9405411db695704b7b665446261087764daa7a8ac182fc544db8786bd",
+            "refine_v2.py": "73374af158db2a7acec81a5b40ae7106681f7f1f208629a34fcbc7de4939febd"
+          },
+          "baseline_comparison": false,
+          "policy": "Full numerical scan + fixed broad change seeds + 0-2 agent additions; mandatory local three-family evidence; bounded stage memory. Optional numeric evidence-sufficiency gate retains weak positives as uncertain.",
+          "analysis_seconds": 654.4898774623871,
+          "peak_torch_memory_bytes": 18242205696,
+          "parent_run": "fixed",
+          "boundary_review_count": 3,
+          "boundary_review_analysis_seconds": 82.201500415802,
+          "boundary_review_model_load_seconds": 77.59659433364868
+        },
+        {
+          "model": "Qwen3-8B",
+          "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+          "gpu": "AMD Radeon AI PRO R9700",
+          "torch": "2.9.1+rocm7.13.0",
+          "model_load_seconds": 154.72036600112915,
+          "max_rounds": 24,
+          "inherited_run": true,
+          "schema_alias_fix": true,
+          "guarded": true,
+          "max_new_tokens": 768,
+          "max_context_tokens": 24576,
+          "code_sha256": {
+            "run_v2.py": "fec5a74f089e6ada7ba1f9b7c340c77cbde31a9f751382244c9c80263d88a8e6",
+            "evidence_tools.py": "7bb44c4ddcae293ece2e9287f40a4254449c1aa221c779c66225da838e3c2383",
+            "local_qwen.py": "b16f11908cbc4866add2f4d03b7e13bed4ffe2502e11664ec880090773bf7857",
+            "support_policy.py": "124db5c5e9ec858ee75d6356c69238842a93da278eacd3f5cd312c5f9a39d0e0",
+            "schema_utils.py": "c55307f9405411db695704b7b665446261087764daa7a8ac182fc544db8786bd",
+            "refine_v2.py": "73374af158db2a7acec81a5b40ae7106681f7f1f208629a34fcbc7de4939febd"
+          },
+          "baseline_comparison": false,
+          "policy": "Full numerical scan + fixed broad change seeds + 0-2 agent additions; mandatory local three-family evidence; bounded stage memory. Optional numeric evidence-sufficiency gate retains weak positives as uncertain.",
+          "analysis_seconds": 990.5374591350555,
+          "peak_torch_memory_bytes": 18246787584,
+          "parent_run": "fixed",
+          "boundary_review_count": 2,
+          "boundary_review_analysis_seconds": 48.49155402183533,
+          "boundary_review_model_load_seconds": 77.25522112846375
+        }
+      ],
+      "4090d_session": {
+        "model": "Qwen3-8B",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "gpu": "NVIDIA GeForce RTX 4090 D",
+        "torch": "2.9.1+cu128",
+        "model_load_seconds": 27.818980932235718,
+        "max_rounds": 24,
+        "inherited_run": true,
+        "schema_alias_fix": true,
+        "guarded": true,
+        "max_new_tokens": 768,
+        "max_context_tokens": 24576,
+        "code_sha256": {
+          "run_v2.py": "fec5a74f089e6ada7ba1f9b7c340c77cbde31a9f751382244c9c80263d88a8e6",
+          "evidence_tools.py": "7bb44c4ddcae293ece2e9287f40a4254449c1aa221c779c66225da838e3c2383",
+          "local_qwen.py": "b16f11908cbc4866add2f4d03b7e13bed4ffe2502e11664ec880090773bf7857",
+          "support_policy.py": "124db5c5e9ec858ee75d6356c69238842a93da278eacd3f5cd312c5f9a39d0e0",
+          "schema_utils.py": "c55307f9405411db695704b7b665446261087764daa7a8ac182fc544db8786bd",
+          "refine_v2.py": "73374af158db2a7acec81a5b40ae7106681f7f1f208629a34fcbc7de4939febd"
+        },
+        "baseline_comparison": false,
+        "policy": "Full numerical scan + fixed broad change seeds + 0-2 agent additions; mandatory local three-family evidence; bounded stage memory. Optional numeric evidence-sufficiency gate retains weak positives as uncertain.",
+        "analysis_seconds": 836.7702457904816,
+        "peak_torch_memory_bytes": 18176334848,
+        "parent_run": "fixed",
+        "boundary_review_count": 5,
+        "boundary_review_analysis_seconds": 61.58650279045105,
+        "boundary_review_model_load_seconds": 2.9338865280151367
+      },
+      "generation": {
+        "r9700_first": {
+          "calls": 68,
+          "input_tokens": 191320,
+          "output_tokens": 13556,
+          "generation_seconds": 649.2908842563629,
+          "output_tokens_per_generation_second": 20.87816158935571
+        },
+        "r9700_extra": {
+          "calls": 108,
+          "input_tokens": 297336,
+          "output_tokens": 20666,
+          "generation_seconds": 981.2008240222931,
+          "output_tokens_per_generation_second": 21.061947252839307
+        },
+        "4090d_all": {
+          "calls": 174,
+          "input_tokens": 483561,
+          "output_tokens": 34209,
+          "generation_seconds": 829.0076470375061,
+          "output_tokens_per_generation_second": 41.264999330521626
+        }
+      }
+    }
+  },
+  "scan_matches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "rule_only": {
+    "r9700": {
+      "clips": 15,
+      "completed": 15,
+      "hours": 5.0,
+      "tp": 6,
+      "fp": 29,
+      "fn": 1,
+      "precision": 0.17142857142857143,
+      "recall": 0.8571428571428571,
+      "f1": 0.2857142857142857,
+      "fp_per_hour": 5.8,
+      "dice_s_positive_clips": 0.3106243552920714,
+      "elapsed_seconds_sum": 0,
+      "tool_statistics": {
+        "tool_dispatches": 0,
+        "measurements_executed": 0,
+        "cache_hits": 0,
+        "invalid_calls": 0,
+        "submission_rejections": 0
+      },
+      "candidate_coverage": {
+        "hits": 6,
+        "reference_events": 7
+      },
+      "review_queue": {
+        "tp": 6,
+        "fp": 29,
+        "fn": 1
+      }
+    },
+    "4090d": {
+      "clips": 15,
+      "completed": 15,
+      "hours": 5.0,
+      "tp": 6,
+      "fp": 29,
+      "fn": 1,
+      "precision": 0.17142857142857143,
+      "recall": 0.8571428571428571,
+      "f1": 0.2857142857142857,
+      "fp_per_hour": 5.8,
+      "dice_s_positive_clips": 0.3106243552920714,
+      "elapsed_seconds_sum": 0,
+      "tool_statistics": {
+        "tool_dispatches": 0,
+        "measurements_executed": 0,
+        "cache_hits": 0,
+        "invalid_calls": 0,
+        "submission_rejections": 0
+      },
+      "candidate_coverage": {
+        "hits": 6,
+        "reference_events": 7
+      },
+      "review_queue": {
+        "tp": 6,
+        "fp": 29,
+        "fn": 1
+      }
+    },
+    "equal_intervals_cases": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  }
+}

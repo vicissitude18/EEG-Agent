@@ -1,0 +1,87 @@
+{
+  "seizure_events": [],
+  "uncertain_candidates": [
+    "C4"
+  ],
+  "candidates": [
+    {
+      "candidate_id": "C4",
+      "decision": "uncertain",
+      "onset_sec": 1010.0,
+      "offset_sec": 1055.0,
+      "temporal_evidence_id": "C4.temporal",
+      "spectral_evidence_id": "C4.spectral",
+      "cross_channel_evidence_id": "C4.cross_channel",
+      "temporal_reason": "The temporal evidence shows a sustained increase in RMS and line-length ratios across the channels during the interval [1010.0, 1055.0]. The RMS ratio increased from 1.5 to 3.0, and the line-length ratio increased from 2.0 to 3.0. However, the changes are not consistently sustained across the entire interval, and the support is only present in specific bins [1020.0, 1025.0], [1025.0, 1030.0], and [1030.0, 1035.0].",
+      "spectral_reason": "The spectral evidence shows a significant increase in RMS and line-length values during the interval [1010.0, 1055.0]. The RMS values increased from 24.477 to 90.0121, and the line-length values increased from 1792.5049 to 7469.7847. However, the changes are not consistently sustained across the entire interval, and the support is only present in specific bins [1020.0, 1025.0], [1025.0, 1030.0], and [1030.0, 1035.0].",
+      "cross_channel_reason": "The cross-channel evidence shows a moderate increase in pairwise correlations during the interval [1010.0, 1055.0]. The correlations increased from 0.8467 to 0.8629 for the pair [FP1-F3, FP1-F7], and from 0.0395 to 0.167 for the pair [FP1-F3, FP2-F8]. However, the changes are not consistently sustained across the entire interval, and the support is only present in specific bins [1020.0, 1025.0], [1025.0, 1030.0], and [1030.0, 1035.0].",
+      "evolution_supported": true,
+      "context_contrast": true,
+      "artifact_suspected": false,
+      "alternative_explanation": "The changes observed could be due to a physiological state change or an artifact. The sustained increase in RMS and line-length ratios, along with the moderate increase in pairwise correlations, could be due to a physiological state change. However, the changes are not consistently sustained across the entire interval, and the support is only present in specific bins. Therefore, the evidence is not sufficient to confirm a seizure.",
+      "evidence_file": "C4_evidence.json",
+      "proposed_interval": [
+        1010.0,
+        1055.0
+      ],
+      "review_interval": [
+        950.0,
+        1115.0
+      ],
+      "origin": "fixed_broad_change_screen",
+      "measurement_support": {
+        "policy": {
+          "min_line_length_ratio": 2.0,
+          "min_rms_ratio": 1.5,
+          "min_changed_leads": 2,
+          "min_peak_fraction": 0.2,
+          "max_entropy": 0.85,
+          "min_consecutive_support_sec": 15.0,
+          "min_support_fraction": 0.2,
+          "minimum_model_interval_sec": 10.0
+        },
+        "meets_minimum_measurement_support": true,
+        "longest_support_run_sec": 15.0,
+        "total_support_sec": 15.0,
+        "support_fraction": 0.3333,
+        "support_bins": [
+          [
+            1020.0,
+            1025.0
+          ],
+          [
+            1025.0,
+            1030.0
+          ],
+          [
+            1030.0,
+            1035.0
+          ]
+        ],
+        "allowed_decisions": [
+          "suspected",
+          "rejected",
+          "uncertain"
+        ],
+        "meaning": "A fixed engineering evidence-sufficiency check, not seizure truth. Passing does not establish a seizure; failure can occur in real focal/low-amplitude events. Rejected and uncertain candidates remain visible."
+      },
+      "raw_model_assessment": {
+        "candidate_id": "C4",
+        "decision": "uncertain",
+        "onset_sec": 1010.0,
+        "offset_sec": 1055.0,
+        "temporal_evidence_id": "C4.temporal",
+        "spectral_evidence_id": "C4.spectral",
+        "cross_channel_evidence_id": "C4.cross_channel",
+        "temporal_reason": "The temporal evidence shows a sustained increase in RMS and line-length ratios across the channels during the interval [1010.0, 1055.0]. The RMS ratio increased from 1.5 to 3.0, and the line-length ratio increased from 2.0 to 3.0. However, the changes are not consistently sustained across the entire interval, and the support is only present in specific bins [1020.0, 1025.0], [1025.0, 1030.0], and [1030.0, 1035.0].",
+        "spectral_reason": "The spectral evidence shows a significant increase in RMS and line-length values during the interval [1010.0, 1055.0]. The RMS values increased from 24.477 to 90.0121, and the line-length values increased from 1792.5049 to 7469.7847. However, the changes are not consistently sustained across the entire interval, and the support is only present in specific bins [1020.0, 1025.0], [1025.0, 1030.0], and [1030.0, 1035.0].",
+        "cross_channel_reason": "The cross-channel evidence shows a moderate increase in pairwise correlations during the interval [1010.0, 1055.0]. The correlations increased from 0.8467 to 0.8629 for the pair [FP1-F3, FP1-F7], and from 0.0395 to 0.167 for the pair [FP1-F3, FP2-F8]. However, the changes are not consistently sustained across the entire interval, and the support is only present in specific bins [1020.0, 1025.0], [1025.0, 1030.0], and [1030.0, 1035.0].",
+        "evolution_supported": true,
+        "context_contrast": true,
+        "artifact_suspected": false,
+        "alternative_explanation": "The changes observed could be due to a physiological state change or an artifact. The sustained increase in RMS and line-length ratios, along with the moderate increase in pairwise correlations, could be due to a physiological state change. However, the changes are not consistently sustained across the entire interval, and the support is only present in specific bins. Therefore, the evidence is not sufficient to confirm a seizure."
+      }
+    }
+  ],
+  "boundary_scan_sec": 5
+}

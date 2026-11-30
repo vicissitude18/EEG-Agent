@@ -1,0 +1,326 @@
+{
+  "system": "You are an EEG research tool agent, not a clinical diagnostic system. Use only real tool measurements, never invent tool returns. Reference annotations, original filenames and patient identity are unavailable.\nBroad RMS/line-length changes are ATTENTION CANDIDATES, not seizure labels. High delta power, high amplitude, or high correlation alone is insufficient. Reject stable background slow activity and isolated artifacts. Compare before/during/after, sustained rhythmic evolution, clear transition, and spatial support. A focal seizure need not synchronize every channel. Shared electrodes can inflate correlation. If evidence is contradictory, use uncertain instead of inventing support.\nWorkflow is enforced: scan_recording -> propose_additional_regions -> measure_candidate -> assess_candidate for EVERY candidate -> finish_record. The scan covers the entire clip. Add at most two overlooked regions from the scan, or submit empty parallel arrays. Each local measurement records three evidence IDs. Cite the matching IDs in the assessment. Refine onset/offset using 5-second local rows, within the measured review interval. Only set evolution_supported/context_contrast true when the measured time series supports those claims. All decisions, including rejected/uncertain, will be retained. Give short, concrete reasons referencing measured values. Call exactly one currently offered tool. Do not call unoffered tools or repeat an identical call.",
+  "question": "One local boundary recovery review using already measured EEG evidence. This region has sustained numerical support but remains uncertain; its broad interval may include background. Reassess critically: either choose a tighter interval supported for >=50% of its duration and >=10 seconds, or keep rejected/uncertain. The support bins are measurement changes, NOT seizure annotations. Do not promote a physiological state change or artifact just because a threshold passes. Compare local time, spectral evolution and spatial evidence; use only the supplied evidence IDs. Give actual measured numerical reasons. No new broad scan or additional candidates.",
+  "events": [
+    {
+      "kind": "knowledge_retrieval",
+      "candidate_id": "C4",
+      "query_tags": [
+        "artifact_alternative",
+        "fast_activity",
+        "focal",
+        "high_line_length",
+        "slow_rhythm"
+      ],
+      "card_ids": [
+        "K01",
+        "K04",
+        "K03"
+      ]
+    },
+    {
+      "kind": "model_generation",
+      "phase": "assess_candidate",
+      "raw_text": "<tool_call>\n{\"name\": \"assess_candidate\", \"arguments\": {\"candidate_id\": \"C4\", \"decision\": \"uncertain\", \"onset_sec\": 475.0, \"offset_sec\": 655.0, \"temporal_evidence_id\": \"C4.temporal\", \"spectral_evidence_id\": \"C4.spectral\", \"cross_channel_evidence_id\": \"C4.cross_channel\", \"temporal_reason\": \"The temporal evidence shows a sustained increase in RMS and line length ratios across multiple channels during the interval [475.0, 655.0]. The RMS ratio increased from 1.5146 to 1.9636, and the line length ratio increased from 3.0667 to 2.3086. However, the changes are not consistently sustained across all channels, and the ratios return to baseline levels after the interval, indicating a possible transient change rather than a sustained event.\", \"spectral_evidence_id\": \"C4.spectral\", \"spectral_reason\": \"The spectral evidence shows a moderate increase in delta power and a decrease in beta power during the interval [475.0, 655.0]. The delta_rel increased from 0.5146 to 0.4167, and the beta_rel decreased from 0.0567 to 0.1052. However, the changes are not consistently sustained across all channels, and the spectral patterns return to baseline levels after the interval, indicating a possible transient change rather than a sustained event.\", \"cross_channel_evidence_id\": \"C4.cross_channel\", \"cross_channel_reason\": \"The cross-channel evidence shows a moderate decrease in correlation between channels during the interval [475.0, 655.0]. The correlation between C4-P4 and P8-O2 decreased from 0.4159 to 0.3772, and the correlation between C4-P4 and T8-P8-0 increased from -0.0152 to 0.3334. However, the changes are not consistently sustained across all channels, and the correlations return to baseline levels after the interval, indicating a possible transient change rather than a sustained event.\", \"evolution_supported\": false, \"context_contrast\": true, \"artifact_suspected\": false, \"alternative_explanation\": \"The changes observed could be due to a transient increase in delta power and a decrease in beta power, which may be related to a physiological state change or an artifact. The changes are not consistently sustained across all channels, and the ratios return to baseline levels after the interval, indicating a possible transient change rather than a sustained event.\"}}\n</tool_call><|im_end|>",
+      "input_tokens": 6578,
+      "output_tokens": 578,
+      "generation_seconds": 29.088977575302124,
+      "parse_errors": []
+    },
+    {
+      "kind": "candidate_assessed",
+      "assessment": {
+        "candidate_id": "C4",
+        "decision": "uncertain",
+        "onset_sec": 475.0,
+        "offset_sec": 655.0,
+        "temporal_evidence_id": "C4.temporal",
+        "spectral_evidence_id": "C4.spectral",
+        "cross_channel_evidence_id": "C4.cross_channel",
+        "temporal_reason": "The temporal evidence shows a sustained increase in RMS and line length ratios across multiple channels during the interval [475.0, 655.0]. The RMS ratio increased from 1.5146 to 1.9636, and the line length ratio increased from 3.0667 to 2.3086. However, the changes are not consistently sustained across all channels, and the ratios return to baseline levels after the interval, indicating a possible transient change rather than a sustained event.",
+        "spectral_reason": "The spectral evidence shows a moderate increase in delta power and a decrease in beta power during the interval [475.0, 655.0]. The delta_rel increased from 0.5146 to 0.4167, and the beta_rel decreased from 0.0567 to 0.1052. However, the changes are not consistently sustained across all channels, and the spectral patterns return to baseline levels after the interval, indicating a possible transient change rather than a sustained event.",
+        "cross_channel_reason": "The cross-channel evidence shows a moderate decrease in correlation between channels during the interval [475.0, 655.0]. The correlation between C4-P4 and P8-O2 decreased from 0.4159 to 0.3772, and the correlation between C4-P4 and T8-P8-0 increased from -0.0152 to 0.3334. However, the changes are not consistently sustained across all channels, and the correlations return to baseline levels after the interval, indicating a possible transient change rather than a sustained event.",
+        "evolution_supported": false,
+        "context_contrast": true,
+        "artifact_suspected": false,
+        "alternative_explanation": "The changes observed could be due to a transient increase in delta power and a decrease in beta power, which may be related to a physiological state change or an artifact. The changes are not consistently sustained across all channels, and the ratios return to baseline levels after the interval, indicating a possible transient change rather than a sustained event.",
+        "evidence_file": "C4_evidence.json",
+        "proposed_interval": [
+          475.0,
+          655.0
+        ],
+        "review_interval": [
+          415.0,
+          715.0
+        ],
+        "origin": "fixed_broad_change_screen",
+        "measurement_support": {
+          "policy": {
+            "min_line_length_ratio": 2.0,
+            "min_rms_ratio": 1.5,
+            "min_changed_leads": 2,
+            "min_peak_fraction": 0.2,
+            "max_entropy": 0.85,
+            "min_consecutive_support_sec": 15.0,
+            "min_support_fraction": 0.2,
+            "minimum_model_interval_sec": 10.0
+          },
+          "meets_minimum_measurement_support": true,
+          "longest_support_run_sec": 40.0,
+          "total_support_sec": 75.0,
+          "support_fraction": 0.4167,
+          "support_bins": [
+            [
+              575.0,
+              580.0
+            ],
+            [
+              580.0,
+              585.0
+            ],
+            [
+              585.0,
+              590.0
+            ],
+            [
+              590.0,
+              595.0
+            ],
+            [
+              595.0,
+              600.0
+            ],
+            [
+              600.0,
+              605.0
+            ],
+            [
+              605.0,
+              610.0
+            ],
+            [
+              615.0,
+              620.0
+            ],
+            [
+              620.0,
+              625.0
+            ],
+            [
+              625.0,
+              630.0
+            ],
+            [
+              630.0,
+              635.0
+            ],
+            [
+              635.0,
+              640.0
+            ],
+            [
+              640.0,
+              645.0
+            ],
+            [
+              645.0,
+              650.0
+            ],
+            [
+              650.0,
+              655.0
+            ]
+          ],
+          "allowed_decisions": [
+            "suspected",
+            "rejected",
+            "uncertain"
+          ],
+          "meaning": "A fixed engineering evidence-sufficiency check, not seizure truth. Passing does not establish a seizure; failure can occur in real focal/low-amplitude events. Rejected and uncertain candidates remain visible."
+        },
+        "raw_model_assessment": {
+          "candidate_id": "C4",
+          "decision": "uncertain",
+          "onset_sec": 475.0,
+          "offset_sec": 655.0,
+          "temporal_evidence_id": "C4.temporal",
+          "spectral_evidence_id": "C4.spectral",
+          "cross_channel_evidence_id": "C4.cross_channel",
+          "temporal_reason": "The temporal evidence shows a sustained increase in RMS and line length ratios across multiple channels during the interval [475.0, 655.0]. The RMS ratio increased from 1.5146 to 1.9636, and the line length ratio increased from 3.0667 to 2.3086. However, the changes are not consistently sustained across all channels, and the ratios return to baseline levels after the interval, indicating a possible transient change rather than a sustained event.",
+          "spectral_reason": "The spectral evidence shows a moderate increase in delta power and a decrease in beta power during the interval [475.0, 655.0]. The delta_rel increased from 0.5146 to 0.4167, and the beta_rel decreased from 0.0567 to 0.1052. However, the changes are not consistently sustained across all channels, and the spectral patterns return to baseline levels after the interval, indicating a possible transient change rather than a sustained event.",
+          "cross_channel_reason": "The cross-channel evidence shows a moderate decrease in correlation between channels during the interval [475.0, 655.0]. The correlation between C4-P4 and P8-O2 decreased from 0.4159 to 0.3772, and the correlation between C4-P4 and T8-P8-0 increased from -0.0152 to 0.3334. However, the changes are not consistently sustained across all channels, and the correlations return to baseline levels after the interval, indicating a possible transient change rather than a sustained event.",
+          "evolution_supported": false,
+          "context_contrast": true,
+          "artifact_suspected": false,
+          "alternative_explanation": "The changes observed could be due to a transient increase in delta power and a decrease in beta power, which may be related to a physiological state change or an artifact. The changes are not consistently sustained across all channels, and the ratios return to baseline levels after the interval, indicating a possible transient change rather than a sustained event."
+        },
+        "knowledge_card_ids": [
+          "K01",
+          "K04",
+          "K03"
+        ]
+      }
+    },
+    {
+      "kind": "model_generation",
+      "phase": "finish_record",
+      "raw_text": "<tool_call>\n{\"name\": \"finish_record\", \"arguments\": {}}\n</tool_call><|im_end|>",
+      "input_tokens": 570,
+      "output_tokens": 16,
+      "generation_seconds": 0.6490042209625244,
+      "parse_errors": []
+    },
+    {
+      "kind": "record_completed",
+      "prediction": {
+        "seizure_events": [],
+        "uncertain_candidates": [
+          "C4"
+        ],
+        "candidates": [
+          {
+            "candidate_id": "C4",
+            "decision": "uncertain",
+            "onset_sec": 475.0,
+            "offset_sec": 655.0,
+            "temporal_evidence_id": "C4.temporal",
+            "spectral_evidence_id": "C4.spectral",
+            "cross_channel_evidence_id": "C4.cross_channel",
+            "temporal_reason": "The temporal evidence shows a sustained increase in RMS and line length ratios across multiple channels during the interval [475.0, 655.0]. The RMS ratio increased from 1.5146 to 1.9636, and the line length ratio increased from 3.0667 to 2.3086. However, the changes are not consistently sustained across all channels, and the ratios return to baseline levels after the interval, indicating a possible transient change rather than a sustained event.",
+            "spectral_reason": "The spectral evidence shows a moderate increase in delta power and a decrease in beta power during the interval [475.0, 655.0]. The delta_rel increased from 0.5146 to 0.4167, and the beta_rel decreased from 0.0567 to 0.1052. However, the changes are not consistently sustained across all channels, and the spectral patterns return to baseline levels after the interval, indicating a possible transient change rather than a sustained event.",
+            "cross_channel_reason": "The cross-channel evidence shows a moderate decrease in correlation between channels during the interval [475.0, 655.0]. The correlation between C4-P4 and P8-O2 decreased from 0.4159 to 0.3772, and the correlation between C4-P4 and T8-P8-0 increased from -0.0152 to 0.3334. However, the changes are not consistently sustained across all channels, and the correlations return to baseline levels after the interval, indicating a possible transient change rather than a sustained event.",
+            "evolution_supported": false,
+            "context_contrast": true,
+            "artifact_suspected": false,
+            "alternative_explanation": "The changes observed could be due to a transient increase in delta power and a decrease in beta power, which may be related to a physiological state change or an artifact. The changes are not consistently sustained across all channels, and the ratios return to baseline levels after the interval, indicating a possible transient change rather than a sustained event.",
+            "evidence_file": "C4_evidence.json",
+            "proposed_interval": [
+              475.0,
+              655.0
+            ],
+            "review_interval": [
+              415.0,
+              715.0
+            ],
+            "origin": "fixed_broad_change_screen",
+            "measurement_support": {
+              "policy": {
+                "min_line_length_ratio": 2.0,
+                "min_rms_ratio": 1.5,
+                "min_changed_leads": 2,
+                "min_peak_fraction": 0.2,
+                "max_entropy": 0.85,
+                "min_consecutive_support_sec": 15.0,
+                "min_support_fraction": 0.2,
+                "minimum_model_interval_sec": 10.0
+              },
+              "meets_minimum_measurement_support": true,
+              "longest_support_run_sec": 40.0,
+              "total_support_sec": 75.0,
+              "support_fraction": 0.4167,
+              "support_bins": [
+                [
+                  575.0,
+                  580.0
+                ],
+                [
+                  580.0,
+                  585.0
+                ],
+                [
+                  585.0,
+                  590.0
+                ],
+                [
+                  590.0,
+                  595.0
+                ],
+                [
+                  595.0,
+                  600.0
+                ],
+                [
+                  600.0,
+                  605.0
+                ],
+                [
+                  605.0,
+                  610.0
+                ],
+                [
+                  615.0,
+                  620.0
+                ],
+                [
+                  620.0,
+                  625.0
+                ],
+                [
+                  625.0,
+                  630.0
+                ],
+                [
+                  630.0,
+                  635.0
+                ],
+                [
+                  635.0,
+                  640.0
+                ],
+                [
+                  640.0,
+                  645.0
+                ],
+                [
+                  645.0,
+                  650.0
+                ],
+                [
+                  650.0,
+                  655.0
+                ]
+              ],
+              "allowed_decisions": [
+                "suspected",
+                "rejected",
+                "uncertain"
+              ],
+              "meaning": "A fixed engineering evidence-sufficiency check, not seizure truth. Passing does not establish a seizure; failure can occur in real focal/low-amplitude events. Rejected and uncertain candidates remain visible."
+            },
+            "raw_model_assessment": {
+              "candidate_id": "C4",
+              "decision": "uncertain",
+              "onset_sec": 475.0,
+              "offset_sec": 655.0,
+              "temporal_evidence_id": "C4.temporal",
+              "spectral_evidence_id": "C4.spectral",
+              "cross_channel_evidence_id": "C4.cross_channel",
+              "temporal_reason": "The temporal evidence shows a sustained increase in RMS and line length ratios across multiple channels during the interval [475.0, 655.0]. The RMS ratio increased from 1.5146 to 1.9636, and the line length ratio increased from 3.0667 to 2.3086. However, the changes are not consistently sustained across all channels, and the ratios return to baseline levels after the interval, indicating a possible transient change rather than a sustained event.",
+              "spectral_reason": "The spectral evidence shows a moderate increase in delta power and a decrease in beta power during the interval [475.0, 655.0]. The delta_rel increased from 0.5146 to 0.4167, and the beta_rel decreased from 0.0567 to 0.1052. However, the changes are not consistently sustained across all channels, and the spectral patterns return to baseline levels after the interval, indicating a possible transient change rather than a sustained event.",
+              "cross_channel_reason": "The cross-channel evidence shows a moderate decrease in correlation between channels during the interval [475.0, 655.0]. The correlation between C4-P4 and P8-O2 decreased from 0.4159 to 0.3772, and the correlation between C4-P4 and T8-P8-0 increased from -0.0152 to 0.3334. However, the changes are not consistently sustained across all channels, and the correlations return to baseline levels after the interval, indicating a possible transient change rather than a sustained event.",
+              "evolution_supported": false,
+              "context_contrast": true,
+              "artifact_suspected": false,
+              "alternative_explanation": "The changes observed could be due to a transient increase in delta power and a decrease in beta power, which may be related to a physiological state change or an artifact. The changes are not consistently sustained across all channels, and the ratios return to baseline levels after the interval, indicating a possible transient change rather than a sustained event."
+            },
+            "knowledge_card_ids": [
+              "K01",
+              "K04",
+              "K03"
+            ]
+          }
+        ],
+        "boundary_scan_sec": 5
+      }
+    }
+  ],
+  "stats": {
+    "model_calls": 2,
+    "tool_dispatches": 0,
+    "measurements_executed": 0,
+    "cache_hits": 0,
+    "invalid_calls": 0,
+    "submission_rejections": 0
+  },
+  "phase": "finish_record"
+}

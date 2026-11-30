@@ -1,0 +1,87 @@
+{
+  "seizure_events": [],
+  "uncertain_candidates": [
+    "C4"
+  ],
+  "candidates": [
+    {
+      "candidate_id": "C4",
+      "decision": "uncertain",
+      "onset_sec": 1010.0,
+      "offset_sec": 1055.0,
+      "temporal_evidence_id": "C4.temporal",
+      "spectral_evidence_id": "C4.spectral",
+      "cross_channel_evidence_id": "C4.cross_channel",
+      "temporal_reason": "The temporal evidence shows a sustained increase in RMS and line-length ratios across the channels during the interval [1010.0, 1055.0]. The RMS ratios for FP1-F3, FP1-F7, FP2-F8, and F3-C3 increased significantly, with the highest values observed around 1020.0-1030.0. However, the changes are not consistently sustained throughout the entire interval, and the ratios return to baseline levels after 1050.0.",
+      "spectral_reason": "The spectral evidence indicates a shift in dominant frequency and spectral entropy during the interval. The dominant frequency decreased from 2.5 Hz to 2.0 Hz, and the spectral entropy increased slightly. However, these changes are not consistent across all channels, and the peak fraction and kurtosis values do not show a clear pattern that would support a seizure. The changes are more likely due to physiological variations rather than a seizure.",
+      "cross_channel_reason": "The cross-channel evidence shows a moderate increase in correlation between FP1-F3 and FP1-F7 during the interval, but the correlations between other channel pairs remain relatively stable. The shared electrodes may have influenced the correlation values, and the changes are not sufficient to support a seizure. The correlation values do not show a clear rhythmic pattern or synchronization that would indicate a seizure.",
+      "evolution_supported": true,
+      "context_contrast": true,
+      "artifact_suspected": false,
+      "alternative_explanation": "The changes observed could be due to physiological variations or artifacts. The spectral changes are not consistent across all channels, and the correlation values do not show a clear rhythmic pattern. The evidence does not provide sufficient support to conclude that this is a seizure.",
+      "evidence_file": "C4_evidence.json",
+      "proposed_interval": [
+        1010.0,
+        1055.0
+      ],
+      "review_interval": [
+        950.0,
+        1115.0
+      ],
+      "origin": "fixed_broad_change_screen",
+      "measurement_support": {
+        "policy": {
+          "min_line_length_ratio": 2.0,
+          "min_rms_ratio": 1.5,
+          "min_changed_leads": 2,
+          "min_peak_fraction": 0.2,
+          "max_entropy": 0.85,
+          "min_consecutive_support_sec": 15.0,
+          "min_support_fraction": 0.2,
+          "minimum_model_interval_sec": 10.0
+        },
+        "meets_minimum_measurement_support": true,
+        "longest_support_run_sec": 15.0,
+        "total_support_sec": 15.0,
+        "support_fraction": 0.3333,
+        "support_bins": [
+          [
+            1020.0,
+            1025.0
+          ],
+          [
+            1025.0,
+            1030.0
+          ],
+          [
+            1030.0,
+            1035.0
+          ]
+        ],
+        "allowed_decisions": [
+          "suspected",
+          "rejected",
+          "uncertain"
+        ],
+        "meaning": "A fixed engineering evidence-sufficiency check, not seizure truth. Passing does not establish a seizure; failure can occur in real focal/low-amplitude events. Rejected and uncertain candidates remain visible."
+      },
+      "raw_model_assessment": {
+        "candidate_id": "C4",
+        "decision": "uncertain",
+        "onset_sec": 1010.0,
+        "offset_sec": 1055.0,
+        "temporal_evidence_id": "C4.temporal",
+        "spectral_evidence_id": "C4.spectral",
+        "cross_channel_evidence_id": "C4.cross_channel",
+        "temporal_reason": "The temporal evidence shows a sustained increase in RMS and line-length ratios across the channels during the interval [1010.0, 1055.0]. The RMS ratios for FP1-F3, FP1-F7, FP2-F8, and F3-C3 increased significantly, with the highest values observed around 1020.0-1030.0. However, the changes are not consistently sustained throughout the entire interval, and the ratios return to baseline levels after 1050.0.",
+        "spectral_reason": "The spectral evidence indicates a shift in dominant frequency and spectral entropy during the interval. The dominant frequency decreased from 2.5 Hz to 2.0 Hz, and the spectral entropy increased slightly. However, these changes are not consistent across all channels, and the peak fraction and kurtosis values do not show a clear pattern that would support a seizure. The changes are more likely due to physiological variations rather than a seizure.",
+        "cross_channel_reason": "The cross-channel evidence shows a moderate increase in correlation between FP1-F3 and FP1-F7 during the interval, but the correlations between other channel pairs remain relatively stable. The shared electrodes may have influenced the correlation values, and the changes are not sufficient to support a seizure. The correlation values do not show a clear rhythmic pattern or synchronization that would indicate a seizure.",
+        "evolution_supported": true,
+        "context_contrast": true,
+        "artifact_suspected": false,
+        "alternative_explanation": "The changes observed could be due to physiological variations or artifacts. The spectral changes are not consistent across all channels, and the correlation values do not show a clear rhythmic pattern. The evidence does not provide sufficient support to conclude that this is a seizure."
+      }
+    }
+  ],
+  "boundary_scan_sec": 5
+}

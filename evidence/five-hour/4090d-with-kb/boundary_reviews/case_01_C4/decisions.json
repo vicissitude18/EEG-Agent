@@ -1,0 +1,133 @@
+[
+  {
+    "candidate_id": "C4",
+    "decision": "uncertain",
+    "onset_sec": 475.0,
+    "offset_sec": 655.0,
+    "temporal_evidence_id": "C4.temporal",
+    "spectral_evidence_id": "C4.spectral",
+    "cross_channel_evidence_id": "C4.cross_channel",
+    "temporal_reason": "The temporal evidence shows a sustained increase in RMS and line length ratios across multiple channels during the interval [475.0, 655.0]. The RMS ratio increased from 1.5146 to 1.9636, and the line length ratio increased from 3.0667 to 2.3086. However, the changes are not consistently sustained across all channels, and the ratios return to baseline levels after the interval, indicating a possible transient change rather than a sustained event.",
+    "spectral_reason": "The spectral evidence shows a moderate increase in delta power and a decrease in beta power during the interval. The delta_rel increased from 0.5146 to 0.4167, while the beta_rel decreased from 0.0567 to 0.1052. However, the changes are not consistent across all channels, and the spectral entropy and peak fraction do not show a clear pattern of sustained rhythmic evolution. The changes may be due to physiological variations rather than a seizure.",
+    "cross_channel_reason": "The cross-channel evidence shows a decrease in correlation between channels during the interval. The pairwise correlations between channels decreased from 0.4159 to 0.1877, indicating a possible loss of synchronization. However, the correlation between some channels increased, and the changes are not consistent across all pairs. The shared electrodes may have influenced the correlation, and the changes may not be indicative of a seizure.",
+    "evolution_supported": false,
+    "context_contrast": true,
+    "artifact_suspected": false,
+    "alternative_explanation": "The changes observed may be due to physiological variations, such as drowsiness or muscle activity, rather than a seizure. The spectral changes may be due to a shift in the dominant frequency or a change in the overall power distribution. The cross-channel changes may be due to a loss of synchronization or a change in the spatial distribution of activity.",
+    "evidence_file": "C4_evidence.json",
+    "proposed_interval": [
+      475.0,
+      655.0
+    ],
+    "review_interval": [
+      415.0,
+      715.0
+    ],
+    "origin": "fixed_broad_change_screen",
+    "measurement_support": {
+      "policy": {
+        "min_line_length_ratio": 2.0,
+        "min_rms_ratio": 1.5,
+        "min_changed_leads": 2,
+        "min_peak_fraction": 0.2,
+        "max_entropy": 0.85,
+        "min_consecutive_support_sec": 15.0,
+        "min_support_fraction": 0.2,
+        "minimum_model_interval_sec": 10.0
+      },
+      "meets_minimum_measurement_support": true,
+      "longest_support_run_sec": 40.0,
+      "total_support_sec": 75.0,
+      "support_fraction": 0.4167,
+      "support_bins": [
+        [
+          575.0,
+          580.0
+        ],
+        [
+          580.0,
+          585.0
+        ],
+        [
+          585.0,
+          590.0
+        ],
+        [
+          590.0,
+          595.0
+        ],
+        [
+          595.0,
+          600.0
+        ],
+        [
+          600.0,
+          605.0
+        ],
+        [
+          605.0,
+          610.0
+        ],
+        [
+          615.0,
+          620.0
+        ],
+        [
+          620.0,
+          625.0
+        ],
+        [
+          625.0,
+          630.0
+        ],
+        [
+          630.0,
+          635.0
+        ],
+        [
+          635.0,
+          640.0
+        ],
+        [
+          640.0,
+          645.0
+        ],
+        [
+          645.0,
+          650.0
+        ],
+        [
+          650.0,
+          655.0
+        ]
+      ],
+      "allowed_decisions": [
+        "suspected",
+        "rejected",
+        "uncertain"
+      ],
+      "meaning": "A fixed engineering evidence-sufficiency check, not seizure truth. Passing does not establish a seizure; failure can occur in real focal/low-amplitude events. Rejected and uncertain candidates remain visible."
+    },
+    "raw_model_assessment": {
+      "candidate_id": "C4",
+      "decision": "uncertain",
+      "onset_sec": 475.0,
+      "offset_sec": 655.0,
+      "temporal_evidence_id": "C4.temporal",
+      "spectral_evidence_id": "C4.spectral",
+      "cross_channel_evidence_id": "C4.cross_channel",
+      "temporal_reason": "The temporal evidence shows a sustained increase in RMS and line length ratios across multiple channels during the interval [475.0, 655.0]. The RMS ratio increased from 1.5146 to 1.9636, and the line length ratio increased from 3.0667 to 2.3086. However, the changes are not consistently sustained across all channels, and the ratios return to baseline levels after the interval, indicating a possible transient change rather than a sustained event.",
+      "spectral_reason": "The spectral evidence shows a moderate increase in delta power and a decrease in beta power during the interval. The delta_rel increased from 0.5146 to 0.4167, while the beta_rel decreased from 0.0567 to 0.1052. However, the changes are not consistent across all channels, and the spectral entropy and peak fraction do not show a clear pattern of sustained rhythmic evolution. The changes may be due to physiological variations rather than a seizure.",
+      "cross_channel_reason": "The cross-channel evidence shows a decrease in correlation between channels during the interval. The pairwise correlations between channels decreased from 0.4159 to 0.1877, indicating a possible loss of synchronization. However, the correlation between some channels increased, and the changes are not consistent across all pairs. The shared electrodes may have influenced the correlation, and the changes may not be indicative of a seizure.",
+      "evolution_supported": false,
+      "context_contrast": true,
+      "artifact_suspected": false,
+      "alternative_explanation": "The changes observed may be due to physiological variations, such as drowsiness or muscle activity, rather than a seizure. The spectral changes may be due to a shift in the dominant frequency or a change in the overall power distribution. The cross-channel changes may be due to a loss of synchronization or a change in the spatial distribution of activity."
+    },
+    "knowledge_card_ids": [
+      "K01",
+      "K04",
+      "K03"
+    ]
+  }
+]

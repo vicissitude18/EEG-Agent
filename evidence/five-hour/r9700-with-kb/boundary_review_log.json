@@ -1,0 +1,102 @@
+[
+  {
+    "case": 1,
+    "candidate_id": "C2",
+    "status": "completed",
+    "trace": "boundary_reviews/case_01_C2/trace.json",
+    "stats": {
+      "model_calls": 2,
+      "tool_dispatches": 0,
+      "measurements_executed": 0,
+      "cache_hits": 0,
+      "invalid_calls": 0,
+      "submission_rejections": 0
+    },
+    "decision": "uncertain",
+    "interval": [
+      160.0,
+      305.0
+    ],
+    "elapsed_seconds": 24.003145933151245
+  },
+  {
+    "case": 1,
+    "candidate_id": "C4",
+    "status": "completed",
+    "trace": "boundary_reviews/case_01_C4/trace.json",
+    "stats": {
+      "model_calls": 2,
+      "tool_dispatches": 0,
+      "measurements_executed": 0,
+      "cache_hits": 0,
+      "invalid_calls": 0,
+      "submission_rejections": 0
+    },
+    "decision": "uncertain",
+    "interval": [
+      475.0,
+      655.0
+    ],
+    "elapsed_seconds": 29.756237506866455
+  },
+  {
+    "case": 6,
+    "candidate_id": "C1",
+    "status": "completed",
+    "trace": "boundary_reviews/case_06_C1/trace.json",
+    "stats": {
+      "model_calls": 2,
+      "tool_dispatches": 0,
+      "measurements_executed": 0,
+      "cache_hits": 0,
+      "invalid_calls": 0,
+      "submission_rejections": 0
+    },
+    "decision": "uncertain",
+    "interval": [
+      110.0,
+      145.0
+    ],
+    "elapsed_seconds": 26.27161931991577
+  },
+  {
+    "case": 8,
+    "candidate_id": "C4",
+    "status": "completed",
+    "trace": "boundary_reviews/case_08_C4/trace.json",
+    "stats": {
+      "model_calls": 2,
+      "tool_dispatches": 0,
+      "measurements_executed": 0,
+      "cache_hits": 0,
+      "invalid_calls": 0,
+      "submission_rejections": 0
+    },
+    "decision": "uncertain",
+    "interval": [
+      605.0,
+      715.0
+    ],
+    "elapsed_seconds": 28.06240963935852
+  },
+  {
+    "case": 14,
+    "candidate_id": "C4",
+    "status": "completed",
+    "trace": "boundary_reviews/case_14_C4/trace.json",
+    "stats": {
+      "model_calls": 2,
+      "tool_dispatches": 0,
+      "measurements_executed": 0,
+      "cache_hits": 0,
+      "invalid_calls": 0,
+      "submission_rejections": 0
+    },
+    "decision": "uncertain",
+    "interval": [
+      1010.0,
+      1055.0
+    ],
+    "elapsed_seconds": 20.087242603302002
+  }
+]

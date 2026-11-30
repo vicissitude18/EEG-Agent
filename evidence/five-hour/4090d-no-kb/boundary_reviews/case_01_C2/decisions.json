@@ -1,0 +1,100 @@
+[
+  {
+    "candidate_id": "C2",
+    "decision": "uncertain",
+    "onset_sec": 160.0,
+    "offset_sec": 305.0,
+    "temporal_evidence_id": "C2.temporal",
+    "spectral_evidence_id": "C2.spectral",
+    "cross_channel_evidence_id": "C2.cross_channel",
+    "temporal_reason": "The temporal evidence shows a sustained increase in RMS and line-length ratios across the channels CZ-PZ, P8-O2, C4-P4, and P4-O2, with the highest ratios observed during the interval. However, the support is not consistently maintained throughout the entire interval, with some periods showing a return to baseline levels. This suggests that the changes are not fully sustained and may be influenced by other factors.",
+    "spectral_reason": "The spectral evidence indicates a shift in the dominant frequency and changes in the relative power across different frequency bands during the interval. However, these changes are not consistently maintained throughout the entire interval, with some periods showing a return to baseline levels. This suggests that the changes are not fully sustained and may be influenced by other factors.",
+    "cross_channel_reason": "The cross-channel evidence shows an increase in pairwise correlations during the interval, particularly between channels P8-O2 and P4-O2. However, the increase in correlation is not consistent across all channels and may be influenced by shared electrodes. This suggests that the changes are not fully sustained and may be influenced by other factors.",
+    "evolution_supported": true,
+    "context_contrast": true,
+    "artifact_suspected": false,
+    "alternative_explanation": "The changes observed could be due to a physiological state change or other non-seizure-related factors. The evidence does not provide sufficient support to confirm a seizure, and the changes are not consistently maintained throughout the entire interval.",
+    "evidence_file": "C2_evidence.json",
+    "proposed_interval": [
+      160.0,
+      305.0
+    ],
+    "review_interval": [
+      100.0,
+      365.0
+    ],
+    "origin": "fixed_broad_change_screen",
+    "measurement_support": {
+      "policy": {
+        "min_line_length_ratio": 2.0,
+        "min_rms_ratio": 1.5,
+        "min_changed_leads": 2,
+        "min_peak_fraction": 0.2,
+        "max_entropy": 0.85,
+        "min_consecutive_support_sec": 15.0,
+        "min_support_fraction": 0.2,
+        "minimum_model_interval_sec": 10.0
+      },
+      "meets_minimum_measurement_support": true,
+      "longest_support_run_sec": 35.0,
+      "total_support_sec": 40.0,
+      "support_fraction": 0.2759,
+      "support_bins": [
+        [
+          200.0,
+          205.0
+        ],
+        [
+          210.0,
+          215.0
+        ],
+        [
+          215.0,
+          220.0
+        ],
+        [
+          220.0,
+          225.0
+        ],
+        [
+          225.0,
+          230.0
+        ],
+        [
+          230.0,
+          235.0
+        ],
+        [
+          235.0,
+          240.0
+        ],
+        [
+          240.0,
+          245.0
+        ]
+      ],
+      "allowed_decisions": [
+        "suspected",
+        "rejected",
+        "uncertain"
+      ],
+      "meaning": "A fixed engineering evidence-sufficiency check, not seizure truth. Passing does not establish a seizure; failure can occur in real focal/low-amplitude events. Rejected and uncertain candidates remain visible."
+    },
+    "raw_model_assessment": {
+      "candidate_id": "C2",
+      "decision": "uncertain",
+      "onset_sec": 160.0,
+      "offset_sec": 305.0,
+      "temporal_evidence_id": "C2.temporal",
+      "spectral_evidence_id": "C2.spectral",
+      "cross_channel_evidence_id": "C2.cross_channel",
+      "temporal_reason": "The temporal evidence shows a sustained increase in RMS and line-length ratios across the channels CZ-PZ, P8-O2, C4-P4, and P4-O2, with the highest ratios observed during the interval. However, the support is not consistently maintained throughout the entire interval, with some periods showing a return to baseline levels. This suggests that the changes are not fully sustained and may be influenced by other factors.",
+      "spectral_reason": "The spectral evidence indicates a shift in the dominant frequency and changes in the relative power across different frequency bands during the interval. However, these changes are not consistently maintained throughout the entire interval, with some periods showing a return to baseline levels. This suggests that the changes are not fully sustained and may be influenced by other factors.",
+      "cross_channel_reason": "The cross-channel evidence shows an increase in pairwise correlations during the interval, particularly between channels P8-O2 and P4-O2. However, the increase in correlation is not consistent across all channels and may be influenced by shared electrodes. This suggests that the changes are not fully sustained and may be influenced by other factors.",
+      "evolution_supported": true,
+      "context_contrast": true,
+      "artifact_suspected": false,
+      "alternative_explanation": "The changes observed could be due to a physiological state change or other non-seizure-related factors. The evidence does not provide sufficient support to confirm a seizure, and the changes are not consistently maintained throughout the entire interval."
+    }
+  }
+]

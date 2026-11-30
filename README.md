@@ -7,11 +7,12 @@
 | 版本范围 | 数据规模 | 可查看材料 |
 | --- | --- | --- |
 | GitHub 公开演示版 | CHB-MIT 的 3 名受试者、6 段记录，每段 20 分钟，共 2 小时 | AMD AUP 上的运行结果、区间图、候选证据卡和可回放 Notebook。该版本关闭知识库检索。 |
-| 五小时扩展实验 | 12 名受试者、15 段记录，每段 20 分钟，共 5 小时 | R9700 与 RTX 4090 D 的同批对照，包括固定规则基线和知识库开关对照。本页汇总扩展实验结果。 |
+| 五小时扩展实验 | 12 名受试者、15 段记录，每段 20 分钟，共 5 小时 | R9700 与 RTX 4090 D 的同批对照，包含固定规则基线及知识库开关实验。[逐段证据与复算说明](evidence/five-hour/) |
 
 ## 目录
 
 - [演示视频](#demo-video)
+- [陌生环境实跑验证](#environment-validation)
 - [系统架构](#architecture)
 - [仓库结构](#repository)
 - [安装](#installation)
@@ -30,6 +31,12 @@
 [下载 SSH 全流程演示 MP4](docs/eeg-agent-4090d-ssh-demo.mp4?raw=true)（2 分 56 秒，中文字幕）
 
 在 RTX 4090 D 上通过 SSH 连接服务器，从克隆仓库、安装依赖和准备 Qwen3-8B，到对一段 20 分钟的公开脑电执行推理、查看预测和事件评分。演示复用了服务器上同版本的模型权重，片尾说明如何换成自己的 EDF。
+
+<a name="environment-validation"></a>
+
+## 陌生环境实跑验证
+
+在新建 AMD AUP ROCm 环境中完成从克隆仓库到真实脑电预测和评分的流程。[运行记录、原始计时与输出](evidence/external-validation/)。
 
 <a name="architecture"></a>
 
@@ -52,6 +59,7 @@
 EEG-Agent/
 ├── README.md                # 项目说明与运行入口
 ├── docs/architecture.svg     # 可编辑架构图
+├── evidence/                 # 五小时逐段证据与陌生环境运行记录
 ├── eeg_demo/
 │   ├── paths.py              # 共用路径、上游依赖定位和 JSON 读写
 │   ├── preparation/          # 数据与环境准备
@@ -72,7 +80,8 @@ EEG-Agent/
 │       ├── build_notebook.py
 │       ├── export_v2.py
 │       ├── check_v2.py
-│       └── verify_v2.py
+│       ├── verify_v2.py
+│       └── verify_five_hour.py
 ├── requirements.txt
 ├── model_source.json
 ├── demo_v2.html / demo_v2.ipynb
@@ -207,6 +216,8 @@ python -m eeg_demo.evaluation.render_v2 --output "$REVIEW_NAME"
 | 智能体，无知识库，两个平台 | 4 / 4 / 3 | 50.0% | 57.1% | 53.3% | 0.80 | 0.340 |
 | R9700 智能体，有知识库，含补跑 | 4 / 4 / 3 | 50.0% | 57.1% | 53.3% | 0.80 | 0.340 |
 | RTX 4090 D 智能体，有知识库 | 4 / 4 / 3 | 50.0% | 57.1% | 53.3% | 0.80 | 0.340 |
+
+表中五组的逐段预测、参考标注来源和 CPU 复算命令见[五小时逐段证据](evidence/five-hour/)。
 
 在这批数据上，智能体减少了二十五次误报，同时比规则基线多漏检两次。知识库开关对照的最终事件计数相同。本批结果反映按公开标注选取的开发样本，适合观察候选筛查、证据判定与工具调用的行为。两个平台的五小时结果也记录了分析用时和框架显存分配。平台的硬件、驱动、存储与模型加载条件需要随记录一并核对。
 

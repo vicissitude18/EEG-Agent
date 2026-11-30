@@ -1,0 +1,42 @@
+[
+  {
+    "case": 8,
+    "candidate_id": "C4",
+    "status": "completed",
+    "trace": "boundary_reviews/case_08_C4/trace.json",
+    "stats": {
+      "model_calls": 2,
+      "tool_dispatches": 0,
+      "measurements_executed": 0,
+      "cache_hits": 0,
+      "invalid_calls": 0,
+      "submission_rejections": 0
+    },
+    "decision": "uncertain",
+    "interval": [
+      620.0,
+      645.0
+    ],
+    "elapsed_seconds": 26.045818328857422
+  },
+  {
+    "case": 14,
+    "candidate_id": "C4",
+    "status": "completed",
+    "trace": "boundary_reviews/case_14_C4/trace.json",
+    "stats": {
+      "model_calls": 2,
+      "tool_dispatches": 0,
+      "measurements_executed": 0,
+      "cache_hits": 0,
+      "invalid_calls": 0,
+      "submission_rejections": 0
+    },
+    "decision": "uncertain",
+    "interval": [
+      1010.0,
+      1055.0
+    ],
+    "elapsed_seconds": 22.445735692977905
+  }
+]

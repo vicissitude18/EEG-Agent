@@ -1,0 +1,595 @@
+{
+  "candidate_id": "C2",
+  "proposed_interval": [
+    555.0,
+    590.0
+  ],
+  "review_interval": [
+    495.0,
+    650.0
+  ],
+  "channel_selection": "Top4 leads by candidate median LL ratio * sqrt(RMS ratio), using adjacent before/after windows as background; no annotation involved.",
+  "channels": [
+    "FP2-F4",
+    "FP1-F7",
+    "P8-O2",
+    "T7-FT9"
+  ],
+  "evidence_ids": {
+    "temporal": "C2.temporal",
+    "spectral": "C2.spectral",
+    "cross_channel": "C2.cross_channel"
+  },
+  "temporal": {
+    "local_ratios": {
+      "FP2-F4": {
+        "rms_ratio": 0.8965,
+        "line_length_ratio": 1.0335
+      },
+      "FP1-F7": {
+        "rms_ratio": 0.8762,
+        "line_length_ratio": 1.0297
+      },
+      "P8-O2": {
+        "rms_ratio": 0.9513,
+        "line_length_ratio": 0.9534
+      },
+      "T7-FT9": {
+        "rms_ratio": 0.9339,
+        "line_length_ratio": 0.9553
+      }
+    }
+  },
+  "spectral": {
+    "before": {
+      "FP2-F4": {
+        "rms_uv": 27.6842,
+        "line_length_uv_s": 1117.8978,
+        "delta_rel": 0.3573,
+        "theta_rel": 0.1514,
+        "alpha_rel": 0.262,
+        "beta_rel": 0.0934,
+        "gamma_rel": 0.0033,
+        "dominant_hz": 11.25,
+        "spectral_entropy": 0.7271,
+        "peak_fraction": 0.3549,
+        "kurtosis": 0.5537
+      },
+      "FP1-F7": {
+        "rms_uv": 22.6158,
+        "line_length_uv_s": 896.459,
+        "delta_rel": 0.5263,
+        "theta_rel": 0.129,
+        "alpha_rel": 0.2409,
+        "beta_rel": 0.0441,
+        "gamma_rel": 0.0115,
+        "dominant_hz": 2.0,
+        "spectral_entropy": 0.7172,
+        "peak_fraction": 0.4147,
+        "kurtosis": 0.9448
+      },
+      "P8-O2": {
+        "rms_uv": 20.6553,
+        "line_length_uv_s": 942.2054,
+        "delta_rel": 0.4766,
+        "theta_rel": 0.2287,
+        "alpha_rel": 0.1086,
+        "beta_rel": 0.0736,
+        "gamma_rel": 0.0305,
+        "dominant_hz": 2.0,
+        "spectral_entropy": 0.734,
+        "peak_fraction": 0.3756,
+        "kurtosis": 0.1742
+      },
+      "T7-FT9": {
+        "rms_uv": 12.8209,
+        "line_length_uv_s": 810.4545,
+        "delta_rel": 0.3868,
+        "theta_rel": 0.1969,
+        "alpha_rel": 0.0728,
+        "beta_rel": 0.1543,
+        "gamma_rel": 0.0986,
+        "dominant_hz": 2.0,
+        "spectral_entropy": 0.7559,
+        "peak_fraction": 0.3169,
+        "kurtosis": 0.3193
+      }
+    },
+    "during": {
+      "FP2-F4": {
+        "rms_uv": 37.0341,
+        "line_length_uv_s": 1684.7987,
+        "delta_rel": 0.3504,
+        "theta_rel": 0.1416,
+        "alpha_rel": 0.3575,
+        "beta_rel": 0.0639,
+        "gamma_rel": 0.0018,
+        "dominant_hz": 12.0,
+        "spectral_entropy": 0.7055,
+        "peak_fraction": 0.4539,
+        "kurtosis": 0.9648
+      },
+      "FP1-F7": {
+        "rms_uv": 25.5811,
+        "line_length_uv_s": 1066.6229,
+        "delta_rel": 0.4572,
+        "theta_rel": 0.1275,
+        "alpha_rel": 0.3284,
+        "beta_rel": 0.0507,
+        "gamma_rel": 0.0108,
+        "dominant_hz": 2.0,
+        "spectral_entropy": 0.7169,
+        "peak_fraction": 0.3396,
+        "kurtosis": 0.4818
+      },
+      "P8-O2": {
+        "rms_uv": 25.1517,
+        "line_length_uv_s": 990.4995,
+        "delta_rel": 0.5309,
+        "theta_rel": 0.2065,
+        "alpha_rel": 0.1101,
+        "beta_rel": 0.0678,
+        "gamma_rel": 0.0248,
+        "dominant_hz": 2.0,
+        "spectral_entropy": 0.7587,
+        "peak_fraction": 0.2873,
+        "kurtosis": -0.1892
+      },
+      "T7-FT9": {
+        "rms_uv": 14.3232,
+        "line_length_uv_s": 824.6794,
+        "delta_rel": 0.3838,
+        "theta_rel": 0.1562,
+        "alpha_rel": 0.0812,
+        "beta_rel": 0.1418,
+        "gamma_rel": 0.0769,
+        "dominant_hz": 2.0,
+        "spectral_entropy": 0.7503,
+        "peak_fraction": 0.3547,
+        "kurtosis": -0.2258
+      }
+    },
+    "after": {
+      "FP2-F4": {
+        "rms_uv": 88.5574,
+        "line_length_uv_s": 2563.3134,
+        "delta_rel": 0.5604,
+        "theta_rel": 0.2303,
+        "alpha_rel": 0.0115,
+        "beta_rel": 0.0281,
+        "gamma_rel": 0.0145,
+        "dominant_hz": 2.75,
+        "spectral_entropy": 0.6198,
+        "peak_fraction": 0.5358,
+        "kurtosis": -0.0433
+      },
+      "FP1-F7": {
+        "rms_uv": 85.8927,
+        "line_length_uv_s": 2109.5825,
+        "delta_rel": 0.7329,
+        "theta_rel": 0.1515,
+        "alpha_rel": 0.0093,
+        "beta_rel": 0.0204,
+        "gamma_rel": 0.0099,
+        "dominant_hz": 2.5,
+        "spectral_entropy": 0.5601,
+        "peak_fraction": 0.7219,
+        "kurtosis": 0.4084
+      },
+      "P8-O2": {
+        "rms_uv": 61.067,
+        "line_length_uv_s": 1902.5317,
+        "delta_rel": 0.7405,
+        "theta_rel": 0.1174,
+        "alpha_rel": 0.0173,
+        "beta_rel": 0.026,
+        "gamma_rel": 0.0134,
+        "dominant_hz": 2.25,
+        "spectral_entropy": 0.5107,
+        "peak_fraction": 0.7039,
+        "kurtosis": 0.0648
+      },
+      "T7-FT9": {
+        "rms_uv": 36.7236,
+        "line_length_uv_s": 1676.6781,
+        "delta_rel": 0.6547,
+        "theta_rel": 0.1875,
+        "alpha_rel": 0.0154,
+        "beta_rel": 0.0636,
+        "gamma_rel": 0.0472,
+        "dominant_hz": 2.0,
+        "spectral_entropy": 0.5995,
+        "peak_fraction": 0.5778,
+        "kurtosis": -0.1809
+      }
+    }
+  },
+  "cross_channel": {
+    "pairwise_correlations": [
+      {
+        "channels": [
+          "FP2-F4",
+          "FP1-F7"
+        ],
+        "before": 0.3183,
+        "during": 0.3345,
+        "after": 0.3781,
+        "shared_electrode": false
+      },
+      {
+        "channels": [
+          "FP2-F4",
+          "P8-O2"
+        ],
+        "before": 0.039,
+        "during": 0.04,
+        "after": 0.1031,
+        "shared_electrode": false
+      },
+      {
+        "channels": [
+          "FP2-F4",
+          "T7-FT9"
+        ],
+        "before": -0.2719,
+        "during": -0.2999,
+        "after": -0.3202,
+        "shared_electrode": false
+      },
+      {
+        "channels": [
+          "FP1-F7",
+          "P8-O2"
+        ],
+        "before": 0.1514,
+        "during": 0.1465,
+        "after": 0.1833,
+        "shared_electrode": false
+      },
+      {
+        "channels": [
+          "FP1-F7",
+          "T7-FT9"
+        ],
+        "before": -0.2664,
+        "during": -0.2432,
+        "after": -0.2594,
+        "shared_electrode": false
+      },
+      {
+        "channels": [
+          "P8-O2",
+          "T7-FT9"
+        ],
+        "before": -0.093,
+        "during": -0.1969,
+        "after": -0.2197,
+        "shared_electrode": false
+      }
+    ],
+    "caution": "Shared electrodes can create correlation. Correlation alone is not seizure evidence; focal seizures need not be globally synchronous."
+  },
+  "time_series_columns": [
+    "start",
+    "end",
+    "LL_ratio_p50",
+    "RMS_ratio_p50",
+    "dominant_hz_p50",
+    "entropy_p50",
+    "peak_fraction_p50",
+    "changed_selected_leads"
+  ],
+  "time_series": [
+    [
+      495.0,
+      500.0,
+      0.7049,
+      0.62,
+      2.25,
+      0.7357,
+      0.3972,
+      0
+    ],
+    [
+      500.0,
+      505.0,
+      0.8679,
+      0.7602,
+      2.0,
+      0.7475,
+      0.3239,
+      0
+    ],
+    [
+      505.0,
+      510.0,
+      0.8121,
+      0.7036,
+      2.25,
+      0.7496,
+      0.3499,
+      0
+    ],
+    [
+      510.0,
+      515.0,
+      0.7136,
+      0.6281,
+      2.0,
+      0.7255,
+      0.3398,
+      0
+    ],
+    [
+      515.0,
+      520.0,
+      0.9837,
+      0.8767,
+      2.75,
+      0.7257,
+      0.3562,
+      0
+    ],
+    [
+      520.0,
+      525.0,
+      0.9035,
+      0.7576,
+      5.25,
+      0.7358,
+      0.3717,
+      0
+    ],
+    [
+      525.0,
+      530.0,
+      0.9828,
+      0.906,
+      2.0,
+      0.7467,
+      0.3577,
+      0
+    ],
+    [
+      530.0,
+      535.0,
+      0.803,
+      0.7174,
+      9.0,
+      0.7368,
+      0.3828,
+      0
+    ],
+    [
+      535.0,
+      540.0,
+      0.9441,
+      0.9279,
+      2.0,
+      0.7156,
+      0.4207,
+      0
+    ],
+    [
+      540.0,
+      545.0,
+      0.8495,
+      0.7698,
+      2.5,
+      0.6991,
+      0.5083,
+      0
+    ],
+    [
+      545.0,
+      550.0,
+      1.0009,
+      0.9149,
+      6.75,
+      0.735,
+      0.3449,
+      0
+    ],
+    [
+      550.0,
+      555.0,
+      0.9658,
+      0.9702,
+      2.0,
+      0.7426,
+      0.3254,
+      0
+    ],
+    [
+      555.0,
+      560.0,
+      0.8877,
+      0.7714,
+      2.0,
+      0.7703,
+      0.2593,
+      0
+    ],
+    [
+      560.0,
+      565.0,
+      0.9968,
+      0.9777,
+      2.0,
+      0.7122,
+      0.4146,
+      0
+    ],
+    [
+      565.0,
+      570.0,
+      1.0142,
+      0.9679,
+      2.5,
+      0.6978,
+      0.3968,
+      0
+    ],
+    [
+      570.0,
+      575.0,
+      0.9711,
+      0.7744,
+      6.75,
+      0.7718,
+      0.3214,
+      0
+    ],
+    [
+      575.0,
+      580.0,
+      1.2639,
+      1.0889,
+      6.5,
+      0.7327,
+      0.4026,
+      0
+    ],
+    [
+      580.0,
+      585.0,
+      0.8602,
+      0.8623,
+      2.0,
+      0.7426,
+      0.3059,
+      0
+    ],
+    [
+      585.0,
+      590.0,
+      0.8625,
+      0.7638,
+      2.0,
+      0.7267,
+      0.3367,
+      0
+    ],
+    [
+      590.0,
+      595.0,
+      0.9582,
+      0.8773,
+      11.5,
+      0.6755,
+      0.5013,
+      0
+    ],
+    [
+      595.0,
+      600.0,
+      1.2924,
+      1.3684,
+      6.5,
+      0.7652,
+      0.3155,
+      0
+    ],
+    [
+      600.0,
+      605.0,
+      2.047,
+      2.3944,
+      2.5,
+      0.6167,
+      0.5829,
+      2
+    ],
+    [
+      605.0,
+      610.0,
+      2.7268,
+      3.0413,
+      2.0,
+      0.5472,
+      0.6495,
+      3
+    ],
+    [
+      610.0,
+      615.0,
+      3.9394,
+      2.6297,
+      2.25,
+      0.628,
+      0.5537,
+      2
+    ],
+    [
+      615.0,
+      620.0,
+      4.3423,
+      2.8643,
+      3.0,
+      0.6315,
+      0.5633,
+      3
+    ],
+    [
+      620.0,
+      625.0,
+      2.7987,
+      3.5444,
+      2.25,
+      0.5405,
+      0.7247,
+      3
+    ],
+    [
+      625.0,
+      630.0,
+      2.5075,
+      3.882,
+      2.0,
+      0.5333,
+      0.7265,
+      3
+    ],
+    [
+      630.0,
+      635.0,
+      1.8912,
+      2.2511,
+      2.0,
+      0.5695,
+      0.5818,
+      1
+    ],
+    [
+      635.0,
+      640.0,
+      1.615,
+      2.079,
+      2.5,
+      0.5351,
+      0.6834,
+      0
+    ],
+    [
+      640.0,
+      645.0,
+      1.5992,
+      2.1263,
+      2.5,
+      0.5483,
+      0.6726,
+      1
+    ],
+    [
+      645.0,
+      650.0,
+      1.5948,
+      2.4042,
+      2.5,
+      0.5188,
+      0.7433,
+      1
+    ]
+  ],
+  "caution": "High delta power alone is nonspecific. Compare candidate with before/after, sustained evolution, rhythmicity, and artifact alternatives. A high change score is not a diagnosis."
+}

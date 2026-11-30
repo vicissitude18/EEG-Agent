@@ -1,0 +1,27 @@
+{
+  "replayed_cases": [
+    8
+  ],
+  "first_pass_status": [
+    {
+      "case": 8,
+      "status": "budget_exceeded",
+      "stats": {
+        "model_calls": 24,
+        "tool_dispatches": 4,
+        "measurements_executed": 3,
+        "cache_hits": 0,
+        "invalid_calls": 0,
+        "submission_rejections": 0
+      },
+      "elapsed_seconds": 715.6317162513733
+    }
+  ],
+  "first_pass_completed": 14,
+  "first_pass_analysis_seconds": 2188.5077707767487,
+  "replay_analysis_seconds": 149.39058375358582,
+  "replay_model_load_seconds": 77.22959637641907,
+  "first_pass_failed_clip_seconds": 715.6317162513733,
+  "tool_call_retry_output_limit": 1536,
+  "recovery": "Replay only incomplete clips. Retry an incomplete tool call capped at 768 tokens once with 1536 output tokens."
+}

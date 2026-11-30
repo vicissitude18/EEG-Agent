@@ -1,0 +1,85 @@
+[
+  {
+    "candidate_id": "C4",
+    "decision": "uncertain",
+    "onset_sec": 1010.0,
+    "offset_sec": 1055.0,
+    "temporal_evidence_id": "C4.temporal",
+    "spectral_evidence_id": "C4.spectral",
+    "cross_channel_evidence_id": "C4.cross_channel",
+    "temporal_reason": "The temporal evidence shows a sustained increase in RMS and line length ratios across the interval [1010.0, 1055.0], with a peak at 1040.0-1045.0. However, the changes are not consistently supported across all channels, and the support is intermittent, with only 15 seconds of sustained support. This suggests that the changes may not be seizure-specific and could be due to other factors.",
+    "spectral_reason": "The spectral evidence indicates a shift in dominant frequency and increased spectral entropy during the interval [1010.0, 1055.0]. However, the changes are not consistent across all channels, and the peak fraction remains relatively low. This suggests that the changes may not be seizure-specific and could be due to other factors.",
+    "cross_channel_reason": "The cross-channel evidence shows a moderate increase in correlation during the interval [1010.0, 1055.0], but the changes are not consistent across all channels. This suggests that the changes may not be seizure-specific and could be due to other factors.",
+    "evolution_supported": false,
+    "context_contrast": false,
+    "artifact_suspected": true,
+    "alternative_explanation": "The changes could be due to physiological state changes, artifacts, or other non-seizure-related factors. The intermittent support and lack of consistent changes across all channels suggest that the changes may not be seizure-specific.",
+    "evidence_file": "C4_evidence.json",
+    "proposed_interval": [
+      1010.0,
+      1055.0
+    ],
+    "review_interval": [
+      950.0,
+      1115.0
+    ],
+    "origin": "fixed_broad_change_screen",
+    "measurement_support": {
+      "policy": {
+        "min_line_length_ratio": 2.0,
+        "min_rms_ratio": 1.5,
+        "min_changed_leads": 2,
+        "min_peak_fraction": 0.2,
+        "max_entropy": 0.85,
+        "min_consecutive_support_sec": 15.0,
+        "min_support_fraction": 0.2,
+        "minimum_model_interval_sec": 10.0
+      },
+      "meets_minimum_measurement_support": true,
+      "longest_support_run_sec": 15.0,
+      "total_support_sec": 15.0,
+      "support_fraction": 0.3333,
+      "support_bins": [
+        [
+          1020.0,
+          1025.0
+        ],
+        [
+          1025.0,
+          1030.0
+        ],
+        [
+          1030.0,
+          1035.0
+        ]
+      ],
+      "allowed_decisions": [
+        "suspected",
+        "rejected",
+        "uncertain"
+      ],
+      "meaning": "A fixed engineering evidence-sufficiency check, not seizure truth. Passing does not establish a seizure; failure can occur in real focal/low-amplitude events. Rejected and uncertain candidates remain visible."
+    },
+    "raw_model_assessment": {
+      "candidate_id": "C4",
+      "decision": "uncertain",
+      "onset_sec": 1010.0,
+      "offset_sec": 1055.0,
+      "temporal_evidence_id": "C4.temporal",
+      "spectral_evidence_id": "C4.spectral",
+      "cross_channel_evidence_id": "C4.cross_channel",
+      "temporal_reason": "The temporal evidence shows a sustained increase in RMS and line length ratios across the interval [1010.0, 1055.0], with a peak at 1040.0-1045.0. However, the changes are not consistently supported across all channels, and the support is intermittent, with only 15 seconds of sustained support. This suggests that the changes may not be seizure-specific and could be due to other factors.",
+      "spectral_reason": "The spectral evidence indicates a shift in dominant frequency and increased spectral entropy during the interval [1010.0, 1055.0]. However, the changes are not consistent across all channels, and the peak fraction remains relatively low. This suggests that the changes may not be seizure-specific and could be due to other factors.",
+      "cross_channel_reason": "The cross-channel evidence shows a moderate increase in correlation during the interval [1010.0, 1055.0], but the changes are not consistent across all channels. This suggests that the changes may not be seizure-specific and could be due to other factors.",
+      "evolution_supported": false,
+      "context_contrast": false,
+      "artifact_suspected": true,
+      "alternative_explanation": "The changes could be due to physiological state changes, artifacts, or other non-seizure-related factors. The intermittent support and lack of consistent changes across all channels suggest that the changes may not be seizure-specific."
+    },
+    "knowledge_card_ids": [
+      "K01",
+      "K04",
+      "K05"
+    ]
+  }
+]

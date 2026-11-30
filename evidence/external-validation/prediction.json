@@ -1,0 +1,375 @@
+{
+  "seizure_events": [],
+  "uncertain_candidates": [
+    "C1",
+    "C2",
+    "C3",
+    "C4"
+  ],
+  "candidates": [
+    {
+      "candidate_id": "C1",
+      "decision": "uncertain",
+      "onset_sec": 0.0,
+      "offset_sec": 180.0,
+      "temporal_evidence_id": "C1.temporal",
+      "spectral_evidence_id": "C1.spectral",
+      "cross_channel_evidence_id": "C1.cross_channel",
+      "temporal_reason": "The temporal evidence shows a decrease in RMS and line-length ratios across all channels during the interval, indicating a potential change in activity. However, this change is not sustained or rhythmic, and the ratios return to baseline levels after the interval, suggesting a transient event rather than a seizure.",
+      "spectral_reason": "During the interval, there is an increase in delta power and a decrease in alpha and beta power across multiple channels. However, these changes are not consistent across all channels and do not show a clear pattern of rhythmicity or sustained elevation. The spectral entropy and peak fraction also show some variation, but these changes are not sufficient to confirm a seizure.",
+      "cross_channel_reason": "The cross-channel correlations during the interval are not significantly different from the baseline, and some correlations even show a decrease. This suggests that the changes are not widespread or synchronized across channels, which is not typical of a seizure. Additionally, some channels share electrodes, which can inflate correlation values, so this should be considered when interpreting the results.",
+      "evolution_supported": false,
+      "context_contrast": false,
+      "artifact_suspected": false,
+      "alternative_explanation": "The changes observed could be due to a variety of factors, including physiological changes, artifacts, or other non-seizure-related events. The lack of sustained rhythmicity and the return to baseline levels after the interval suggest that this is not a seizure.",
+      "evidence_file": "C1_evidence.json",
+      "proposed_interval": [
+        0.0,
+        180.0
+      ],
+      "review_interval": [
+        0,
+        240.0
+      ],
+      "origin": "fixed_broad_change_screen",
+      "measurement_support": {
+        "policy": {
+          "min_line_length_ratio": 2.0,
+          "min_rms_ratio": 1.5,
+          "min_changed_leads": 2,
+          "min_peak_fraction": 0.2,
+          "max_entropy": 0.85,
+          "min_consecutive_support_sec": 15.0,
+          "min_support_fraction": 0.2,
+          "minimum_model_interval_sec": 10.0
+        },
+        "meets_minimum_measurement_support": false,
+        "longest_support_run_sec": 0.0,
+        "total_support_sec": 0.0,
+        "support_fraction": 0.0,
+        "support_bins": [],
+        "allowed_decisions": [
+          "rejected",
+          "uncertain"
+        ],
+        "meaning": "A fixed engineering evidence-sufficiency check, not seizure truth. Passing does not establish a seizure; failure can occur in real focal/low-amplitude events. Rejected and uncertain candidates remain visible."
+      },
+      "raw_model_assessment": {
+        "candidate_id": "C1",
+        "decision": "uncertain",
+        "onset_sec": 0.0,
+        "offset_sec": 180.0,
+        "temporal_evidence_id": "C1.temporal",
+        "spectral_evidence_id": "C1.spectral",
+        "cross_channel_evidence_id": "C1.cross_channel",
+        "temporal_reason": "The temporal evidence shows a decrease in RMS and line-length ratios across all channels during the interval, indicating a potential change in activity. However, this change is not sustained or rhythmic, and the ratios return to baseline levels after the interval, suggesting a transient event rather than a seizure.",
+        "spectral_reason": "During the interval, there is an increase in delta power and a decrease in alpha and beta power across multiple channels. However, these changes are not consistent across all channels and do not show a clear pattern of rhythmicity or sustained elevation. The spectral entropy and peak fraction also show some variation, but these changes are not sufficient to confirm a seizure.",
+        "cross_channel_reason": "The cross-channel correlations during the interval are not significantly different from the baseline, and some correlations even show a decrease. This suggests that the changes are not widespread or synchronized across channels, which is not typical of a seizure. Additionally, some channels share electrodes, which can inflate correlation values, so this should be considered when interpreting the results.",
+        "evolution_supported": false,
+        "context_contrast": false,
+        "artifact_suspected": false,
+        "alternative_explanation": "The changes observed could be due to a variety of factors, including physiological changes, artifacts, or other non-seizure-related events. The lack of sustained rhythmicity and the return to baseline levels after the interval suggest that this is not a seizure."
+      }
+    },
+    {
+      "candidate_id": "C2",
+      "decision": "uncertain",
+      "onset_sec": 160.0,
+      "offset_sec": 305.0,
+      "temporal_evidence_id": "C2.temporal",
+      "spectral_evidence_id": "C2.spectral",
+      "cross_channel_evidence_id": "C2.cross_channel",
+      "temporal_reason": "The temporal evidence shows a significant increase in RMS and line-length ratios across multiple channels during the interval [160.0, 305.0]. The RMS ratios for CZ-PZ, P8-O2, C4-P4, and P4-O2 increased from 1.4 to 1.6 to 1.7, indicating a sustained elevation in activity. The line-length ratios also increased from 1.6 to 1.7, supporting a consistent change in activity patterns.",
+      "spectral_reason": "The spectral evidence reveals a marked shift in the delta relative power during the interval [160.0, 305.0]. For CZ-PZ, the delta_rel increased from 0.4585 to 0.3604, while for P8-O2, it increased from 0.0742 to 0.4599. This indicates a significant increase in low-frequency activity, which is a potential indicator of seizure activity. The dominant frequency also decreased from 16.0 to 2.5 Hz, suggesting a shift towards slower oscillations.",
+      "cross_channel_reason": "The cross-channel evidence shows a significant increase in correlation between channels during the interval [160.0, 305.0]. The pairwise correlations between P8-O2 and P4-O2 increased from 0.5205 to 0.6109, indicating a stronger synchronization between these channels. This suggests a potential focal seizure activity that is not globally synchronous.",
+      "evolution_supported": true,
+      "context_contrast": true,
+      "artifact_suspected": false,
+      "alternative_explanation": "The observed changes could be due to a physiological state change or an artifact. However, the sustained elevation in RMS and line-length ratios, along with the significant increase in delta relative power and the increased correlation between channels, strongly suggests a potential seizure activity.",
+      "evidence_file": "C2_evidence.json",
+      "proposed_interval": [
+        160.0,
+        305.0
+      ],
+      "review_interval": [
+        100.0,
+        365.0
+      ],
+      "origin": "fixed_broad_change_screen",
+      "measurement_support": {
+        "policy": {
+          "min_line_length_ratio": 2.0,
+          "min_rms_ratio": 1.5,
+          "min_changed_leads": 2,
+          "min_peak_fraction": 0.2,
+          "max_entropy": 0.85,
+          "min_consecutive_support_sec": 15.0,
+          "min_support_fraction": 0.2,
+          "minimum_model_interval_sec": 10.0
+        },
+        "meets_minimum_measurement_support": true,
+        "longest_support_run_sec": 35.0,
+        "total_support_sec": 40.0,
+        "support_fraction": 0.2759,
+        "support_bins": [
+          [
+            200.0,
+            205.0
+          ],
+          [
+            210.0,
+            215.0
+          ],
+          [
+            215.0,
+            220.0
+          ],
+          [
+            220.0,
+            225.0
+          ],
+          [
+            225.0,
+            230.0
+          ],
+          [
+            230.0,
+            235.0
+          ],
+          [
+            235.0,
+            240.0
+          ],
+          [
+            240.0,
+            245.0
+          ]
+        ],
+        "allowed_decisions": [
+          "suspected",
+          "rejected",
+          "uncertain"
+        ],
+        "meaning": "A fixed engineering evidence-sufficiency check, not seizure truth. Passing does not establish a seizure; failure can occur in real focal/low-amplitude events. Rejected and uncertain candidates remain visible."
+      },
+      "raw_model_assessment": {
+        "candidate_id": "C2",
+        "decision": "suspected",
+        "onset_sec": 160.0,
+        "offset_sec": 305.0,
+        "temporal_evidence_id": "C2.temporal",
+        "spectral_evidence_id": "C2.spectral",
+        "cross_channel_evidence_id": "C2.cross_channel",
+        "temporal_reason": "The temporal evidence shows a significant increase in RMS and line-length ratios across multiple channels during the interval [160.0, 305.0]. The RMS ratios for CZ-PZ, P8-O2, C4-P4, and P4-O2 increased from 1.4 to 1.6 to 1.7, indicating a sustained elevation in activity. The line-length ratios also increased from 1.6 to 1.7, supporting a consistent change in activity patterns.",
+        "spectral_reason": "The spectral evidence reveals a marked shift in the delta relative power during the interval [160.0, 305.0]. For CZ-PZ, the delta_rel increased from 0.4585 to 0.3604, while for P8-O2, it increased from 0.0742 to 0.4599. This indicates a significant increase in low-frequency activity, which is a potential indicator of seizure activity. The dominant frequency also decreased from 16.0 to 2.5 Hz, suggesting a shift towards slower oscillations.",
+        "cross_channel_reason": "The cross-channel evidence shows a significant increase in correlation between channels during the interval [160.0, 305.0]. The pairwise correlations between P8-O2 and P4-O2 increased from 0.5205 to 0.6109, indicating a stronger synchronization between these channels. This suggests a potential focal seizure activity that is not globally synchronous.",
+        "evolution_supported": true,
+        "context_contrast": true,
+        "artifact_suspected": false,
+        "alternative_explanation": "The observed changes could be due to a physiological state change or an artifact. However, the sustained elevation in RMS and line-length ratios, along with the significant increase in delta relative power and the increased correlation between channels, strongly suggests a potential seizure activity."
+      },
+      "policy_downgrade_reason": "Claimed interval lacks minimum measured sustained/context support; retained for review, not silently removed."
+    },
+    {
+      "candidate_id": "C3",
+      "decision": "uncertain",
+      "onset_sec": 315.0,
+      "offset_sec": 495.0,
+      "temporal_evidence_id": "C3.temporal",
+      "spectral_evidence_id": "C3.spectral",
+      "cross_channel_evidence_id": "C3.cross_channel",
+      "temporal_reason": "The temporal evidence shows a gradual increase in RMS and line length ratios across the channels during the interval, with a peak at 395-405 seconds. However, the changes are not sustained or rhythmic, and the ratios return to baseline levels after 495 seconds.",
+      "spectral_reason": "The spectral analysis indicates a significant increase in delta power and a decrease in theta and alpha power during the interval. However, the changes are not consistent across all channels, and the dominant frequency remains around 2.0 Hz, which is within the normal range. The spectral entropy and peak fraction also show some variation, but not enough to confirm a seizure.",
+      "cross_channel_reason": "The cross-channel correlations show a decrease in correlation between channels during the interval, which may indicate a focal change. However, the correlations are not consistently low across all channels, and some channels show increased correlation. The shared electrodes may have inflated the correlation values, so this evidence is not conclusive.",
+      "evolution_supported": true,
+      "context_contrast": true,
+      "artifact_suspected": false,
+      "alternative_explanation": "The changes observed could be due to a physiological state change or an artifact. The spectral changes are not specific to seizures, and the cross-channel correlations are not consistently low. The temporal changes are not sustained or rhythmic, and the ratios return to baseline levels after the interval.",
+      "evidence_file": "C3_evidence.json",
+      "proposed_interval": [
+        315.0,
+        495.0
+      ],
+      "review_interval": [
+        255.0,
+        555.0
+      ],
+      "origin": "fixed_broad_change_screen",
+      "measurement_support": {
+        "policy": {
+          "min_line_length_ratio": 2.0,
+          "min_rms_ratio": 1.5,
+          "min_changed_leads": 2,
+          "min_peak_fraction": 0.2,
+          "max_entropy": 0.85,
+          "min_consecutive_support_sec": 15.0,
+          "min_support_fraction": 0.2,
+          "minimum_model_interval_sec": 10.0
+        },
+        "meets_minimum_measurement_support": false,
+        "longest_support_run_sec": 5.0,
+        "total_support_sec": 10.0,
+        "support_fraction": 0.0556,
+        "support_bins": [
+          [
+            440.0,
+            445.0
+          ],
+          [
+            490.0,
+            495.0
+          ]
+        ],
+        "allowed_decisions": [
+          "rejected",
+          "uncertain"
+        ],
+        "meaning": "A fixed engineering evidence-sufficiency check, not seizure truth. Passing does not establish a seizure; failure can occur in real focal/low-amplitude events. Rejected and uncertain candidates remain visible."
+      },
+      "raw_model_assessment": {
+        "candidate_id": "C3",
+        "decision": "uncertain",
+        "onset_sec": 315.0,
+        "offset_sec": 495.0,
+        "temporal_evidence_id": "C3.temporal",
+        "spectral_evidence_id": "C3.spectral",
+        "cross_channel_evidence_id": "C3.cross_channel",
+        "temporal_reason": "The temporal evidence shows a gradual increase in RMS and line length ratios across the channels during the interval, with a peak at 395-405 seconds. However, the changes are not sustained or rhythmic, and the ratios return to baseline levels after 495 seconds.",
+        "spectral_reason": "The spectral analysis indicates a significant increase in delta power and a decrease in theta and alpha power during the interval. However, the changes are not consistent across all channels, and the dominant frequency remains around 2.0 Hz, which is within the normal range. The spectral entropy and peak fraction also show some variation, but not enough to confirm a seizure.",
+        "cross_channel_reason": "The cross-channel correlations show a decrease in correlation between channels during the interval, which may indicate a focal change. However, the correlations are not consistently low across all channels, and some channels show increased correlation. The shared electrodes may have inflated the correlation values, so this evidence is not conclusive.",
+        "evolution_supported": true,
+        "context_contrast": true,
+        "artifact_suspected": false,
+        "alternative_explanation": "The changes observed could be due to a physiological state change or an artifact. The spectral changes are not specific to seizures, and the cross-channel correlations are not consistently low. The temporal changes are not sustained or rhythmic, and the ratios return to baseline levels after the interval."
+      }
+    },
+    {
+      "candidate_id": "C4",
+      "decision": "uncertain",
+      "onset_sec": 475.0,
+      "offset_sec": 655.0,
+      "temporal_evidence_id": "C4.temporal",
+      "spectral_evidence_id": "C4.spectral",
+      "cross_channel_evidence_id": "C4.cross_channel",
+      "temporal_reason": "The temporal evidence shows a significant increase in RMS and line length ratios across multiple channels during the interval [475.0, 655.0]. The RMS ratio increased from 1.5146 to 1.9636, and the line length ratio increased from 3.0667 to 2.3086, indicating a notable change in activity.",
+      "spectral_reason": "The spectral evidence reveals a marked increase in delta power and a decrease in entropy during the interval. The delta_rel increased from 0.5146 to 0.4167, and the spectral entropy decreased from 0.7226 to 0.7698, suggesting a shift in the power distribution and potential seizure activity.",
+      "cross_channel_reason": "The cross-channel evidence shows a decrease in correlation between channels during the interval, indicating a possible focal change. The correlation between P8-O2 and T8-P8-0 decreased from -0.0704 to -0.2484, suggesting a localized change in activity.",
+      "evolution_supported": true,
+      "context_contrast": true,
+      "artifact_suspected": false,
+      "alternative_explanation": "The observed changes could be due to a physiological state change or an artifact, but the sustained rhythmic evolution and clear transition support the possibility of a seizure.",
+      "evidence_file": "C4_evidence.json",
+      "proposed_interval": [
+        475.0,
+        655.0
+      ],
+      "review_interval": [
+        415.0,
+        715.0
+      ],
+      "origin": "fixed_broad_change_screen",
+      "measurement_support": {
+        "policy": {
+          "min_line_length_ratio": 2.0,
+          "min_rms_ratio": 1.5,
+          "min_changed_leads": 2,
+          "min_peak_fraction": 0.2,
+          "max_entropy": 0.85,
+          "min_consecutive_support_sec": 15.0,
+          "min_support_fraction": 0.2,
+          "minimum_model_interval_sec": 10.0
+        },
+        "meets_minimum_measurement_support": true,
+        "longest_support_run_sec": 40.0,
+        "total_support_sec": 75.0,
+        "support_fraction": 0.4167,
+        "support_bins": [
+          [
+            575.0,
+            580.0
+          ],
+          [
+            580.0,
+            585.0
+          ],
+          [
+            585.0,
+            590.0
+          ],
+          [
+            590.0,
+            595.0
+          ],
+          [
+            595.0,
+            600.0
+          ],
+          [
+            600.0,
+            605.0
+          ],
+          [
+            605.0,
+            610.0
+          ],
+          [
+            615.0,
+            620.0
+          ],
+          [
+            620.0,
+            625.0
+          ],
+          [
+            625.0,
+            630.0
+          ],
+          [
+            630.0,
+            635.0
+          ],
+          [
+            635.0,
+            640.0
+          ],
+          [
+            640.0,
+            645.0
+          ],
+          [
+            645.0,
+            650.0
+          ],
+          [
+            650.0,
+            655.0
+          ]
+        ],
+        "allowed_decisions": [
+          "suspected",
+          "rejected",
+          "uncertain"
+        ],
+        "meaning": "A fixed engineering evidence-sufficiency check, not seizure truth. Passing does not establish a seizure; failure can occur in real focal/low-amplitude events. Rejected and uncertain candidates remain visible."
+      },
+      "raw_model_assessment": {
+        "candidate_id": "C4",
+        "decision": "suspected",
+        "onset_sec": 475.0,
+        "offset_sec": 655.0,
+        "temporal_evidence_id": "C4.temporal",
+        "spectral_evidence_id": "C4.spectral",
+        "cross_channel_evidence_id": "C4.cross_channel",
+        "temporal_reason": "The temporal evidence shows a significant increase in RMS and line length ratios across multiple channels during the interval [475.0, 655.0]. The RMS ratio increased from 1.5146 to 1.9636, and the line length ratio increased from 3.0667 to 2.3086, indicating a notable change in activity.",
+        "spectral_reason": "The spectral evidence reveals a marked increase in delta power and a decrease in entropy during the interval. The delta_rel increased from 0.5146 to 0.4167, and the spectral entropy decreased from 0.7226 to 0.7698, suggesting a shift in the power distribution and potential seizure activity.",
+        "cross_channel_reason": "The cross-channel evidence shows a decrease in correlation between channels during the interval, indicating a possible focal change. The correlation between P8-O2 and T8-P8-0 decreased from -0.0704 to -0.2484, suggesting a localized change in activity.",
+        "evolution_supported": true,
+        "context_contrast": true,
+        "artifact_suspected": false,
+        "alternative_explanation": "The observed changes could be due to a physiological state change or an artifact, but the sustained rhythmic evolution and clear transition support the possibility of a seizure."
+      },
+      "policy_downgrade_reason": "Claimed interval lacks minimum measured sustained/context support; retained for review, not silently removed."
+    }
+  ],
+  "boundary_scan_sec": 5
+}
