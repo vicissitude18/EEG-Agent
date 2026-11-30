@@ -1,5 +1,5 @@
 {
   "model": "Qwen/Qwen3-8B",
   "revision": "b968826d9c46dd6066d109eabc6255188de91218",
-  "source": "Previously downloaded official snapshot reused by both AUP runs; default loader reads sibling qwen_download.json"
+  "source": "Official Qwen3-8B revision used by both AUP runs. The default loader resolves it from the local Hugging Face cache."
 }

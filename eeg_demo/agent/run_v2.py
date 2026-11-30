@@ -3,14 +3,14 @@ No answer-key file is read here or by evidence_tools.py.
 """
 import argparse,copy,hashlib,json,time
 from pathlib import Path
-from eeg_demo.paths import ROOT,dependencies,read_jsonl,save
+from eeg_demo.paths import ROOT, dependencies, read_jsonl, resolve_model_path, save
 BENCH=dependencies()/'EEGAgentBenchmark'
 from main import EEGAgent
 from tools import function_register
 from eeg_agent_bench.types import Scenario,AgentAction,ActionType,ToolCallRequest
 from eeg_agent_bench.tools.registry import ToolRegistry
 from eeg_agent_bench.envs.tool_env import ToolEnvironment
-from eeg_demo.agent.local_qwen import LocalQwen
+from eeg_demo.agent.local_qwen import MAX_NEW_TOKENS, LocalQwen
 from eeg_demo.signals.evidence_tools import EvidenceEngine,EngineTool
 from eeg_demo.agent.support_policy import support_summary
 from eeg_demo.agent.schema_utils import isolated_schema
@@ -100,10 +100,25 @@ class EvidenceAgent(EEGAgent):
                 props[family+'_evidence_id']['enum']=[ev['evidence_ids'][family]]
                 props[family+'_reason']={'type':'string','minLength':25,'description':f'Explain actual measured {family} evidence with before/during/after numeric values or change pattern. Do NOT merely repeat the evidence ID.'}
             props['alternative_explanation']={'type':'string','minLength':10,'description':'Discuss background/physiological activity, artifacts or insufficient context; not just a candidate ID.'}
-        raw,calls,stats=self.backend.generate(self.messages,[schema]);self.stats['model_calls']+=1
-        self.trace.append({'kind':'model_generation','phase':self.phase,'raw_text':raw,**stats});self.pending=calls[:1]
+        raw, calls, stats = self.backend.generate(self.messages, [schema])
+        self.stats['model_calls'] += 1
+        self.trace.append({'kind': 'model_generation', 'phase': self.phase, 'raw_text': raw, **stats})
+        self.pending = calls[:1]
+        truncated = stats.get('truncated_tool_call', False)
+        if truncated:
+            self.stats['invalid_calls'] += 1
+            self.trace.append({
+                'kind': 'tool_call_truncated',
+                'phase': self.phase,
+                'output_tokens': stats['output_tokens'],
+                'max_new_tokens': stats['max_new_tokens'],
+            })
         self.flush()
-        if not self.pending:self.last_error='Use one native call to '+self.phase;return raw
+        if not self.pending:
+            self.last_error = 'Use one native call to ' + self.phase
+            if truncated:
+                self.last_error = f'Tool call was truncated. Use one shorter native call to {self.phase}.'
+            return raw
         c=self.pending[0];self.messages.append({'role':'assistant','content':'','tool_calls':[{'type':'function','function':c}]})
         print('CALL',self.phase,c['name'],json.dumps(c.get('arguments',{}))[:120],flush=True)
         return '<FUNCTION> '+c['name']+'\n<ARGS> '+json.dumps(c.get('arguments',{}))
@@ -153,11 +168,17 @@ class EvidenceAgent(EEGAgent):
         self.flush();return True
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--model-path');p.add_argument('--limit',type=int,default=6);p.add_argument('--max-rounds',type=int,default=24);p.add_argument('--output',default='main');p.add_argument('--guarded',action='store_true')
-    args=p.parse_args();manifest=json.loads((ROOT/'results/manifest_v2.json').read_text());out=ROOT/'results'/args.output;out.mkdir(parents=True,exist_ok=True)
+    p=argparse.ArgumentParser();p.add_argument('--limit',type=int,default=6);p.add_argument('--max-rounds',type=int,default=24);p.add_argument('--output',default='main');p.add_argument('--guarded',action='store_true')
+    p.add_argument('--model-path', help='Local model snapshot. Defaults to EEG_AGENT_MODEL_PATH, then model_source.json.')
+    args = p.parse_args()
+    try:
+        path = resolve_model_path(args.model_path)
+    except RuntimeError as error:
+        p.error(str(error))
+    manifest=json.loads((ROOT/'results/manifest_v2.json').read_text(encoding='utf-8'));out=ROOT/'results'/args.output
     scenarios={s['scenario_id']:s for s in read_jsonl(BENCH/'benchmark/scenarios/T5.jsonl')}
-    path=args.model_path or json.loads((ROOT.parent/'eeg-agent-demo/results/qwen_download.json').read_text())['snapshot_path']
     backend=LocalQwen(path);rows=[];start=time.time()
+    out.mkdir(parents=True, exist_ok=True)
     code_files = (
         'eeg_demo/agent/run_v2.py', 'eeg_demo/signals/evidence_tools.py',
         'eeg_demo/agent/local_qwen.py', 'eeg_demo/agent/support_policy.py',
@@ -165,7 +186,7 @@ def main():
     )
     code_hashes = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in code_files}
     env={'model':'Qwen3-8B','model_revision':Path(path).name,'gpu':backend.torch.cuda.get_device_name(0),'torch':backend.torch.__version__,'model_load_seconds':backend.load_seconds,'max_rounds':args.max_rounds,'inherited_run':EvidenceAgent.run is EEGAgent.run,
-      'schema_alias_fix':True,'guarded':args.guarded,'max_new_tokens':768,'max_context_tokens':24576,'code_sha256':code_hashes,'baseline_comparison':False,'policy':'Full numerical scan + fixed broad change seeds + 0-2 agent additions; mandatory local three-family evidence; bounded stage memory. Optional numeric evidence-sufficiency gate retains weak positives as uncertain.'}
+      'schema_alias_fix':True,'guarded':args.guarded,'max_new_tokens':MAX_NEW_TOKENS,'max_context_tokens':24576,'code_sha256':code_hashes,'baseline_comparison':False,'policy':'Full numerical scan + fixed broad change seeds + 0-2 agent additions; mandatory local three-family evidence; bounded stage memory. Optional numeric evidence-sufficiency gate retains weak positives as uncertain.'}
     save(out/'environment.json',env)
     for f in manifest['files'][:args.limit]:
         s=copy.deepcopy(scenarios[f['scenario_id']]);s['scenario_id']='demo';s['gold_private']={};r=s['records'][0];r.update(record_id='record',data_path=f['data_path']);r['metadata'].update(duration_sec=f['duration_sec'],channel_names=f['channel_names'])

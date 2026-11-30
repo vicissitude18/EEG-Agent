@@ -177,13 +177,23 @@ python -m eeg_demo.evaluation.score_v2 --output "$RUN_NAME"
 python -m eeg_demo.evaluation.render_v2 --output "$RUN_NAME"
 ```
 
-若还要运行 `eeg_demo/agent/refine_v2.py`，按当前实现，在仓库的相邻目录配置 `../eeg-agent-demo/results/qwen_download.json`。该 JSON 的 `snapshot_path` 字段填模型快照绝对路径。首次推理可显式传入 `--model-path`，边界复核从上述 JSON 读取快照。给复核版选择一个尚未使用的输出目录。
+首次推理和边界复核使用同一套模型路径设置。优先使用 `--model-path`，其次使用环境变量 `EEG_AGENT_MODEL_PATH`。两者均未配置时，按 `model_source.json` 的模型名与版本读取本地 Hugging Face 缓存。给复核版选择一个尚未使用的输出目录。
 
 ```bash
 REVIEW_NAME="${RUN_NAME}-review"
-python -m eeg_demo.agent.refine_v2 --source "$RUN_NAME" --output "$REVIEW_NAME"
+python -m eeg_demo.agent.refine_v2 --source "$RUN_NAME" --output "$REVIEW_NAME" --model-path "$MODEL_PATH"
 python -m eeg_demo.evaluation.score_v2 --output "$REVIEW_NAME"
 python -m eeg_demo.evaluation.render_v2 --output "$REVIEW_NAME"
+```
+
+### 自动化测试
+
+在仓库根目录运行以下命令。测试在 CPU 上使用模拟模型输出，覆盖证据编号绑定、字段隔离、截断调用计数和边界复核的模型路径。
+
+```bash
+python -m pip install -r requirements.txt
+python -m eeg_demo.preparation.bootstrap
+python -m unittest discover -s tests -v
 ```
 
 <a name="outputs"></a>
@@ -247,7 +257,7 @@ python -m eeg_demo.evaluation.render_v2 --output "$REVIEW_NAME"
 本仓库的项目代码采用 [MIT License](LICENSE)。第三方代码、数据和模型权重遵循各自的发布条款。
 
 [notebook]: https://github.com/vicissitude18/EEG-Agent/blob/04dff29ba64939493100fb259cb2376100fd140c/demo_v2.ipynb
-[original-results]: https://github.com/vicissitude18/EEG-Agent/blob/04dff29ba64939493100fb259cb2376100fd140c/结果与当前问题.md
+[original-results]: ./结果与当前问题.md
 [case-prediction]: https://github.com/vicissitude18/EEG-Agent/blob/04dff29ba64939493100fb259cb2376100fd140c/results/final/case_03/prediction.json
 [case-evidence]: https://github.com/vicissitude18/EEG-Agent/blob/04dff29ba64939493100fb259cb2376100fd140c/results/final/case_03/C1_evidence.json
 [case-decisions]: https://github.com/vicissitude18/EEG-Agent/blob/04dff29ba64939493100fb259cb2376100fd140c/results/final/case_03/decisions.json

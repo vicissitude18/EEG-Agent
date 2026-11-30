@@ -7,6 +7,7 @@ import argparse,copy,hashlib,json,shutil,time
 from pathlib import Path
 from types import SimpleNamespace
 from eeg_demo.agent.run_v2 import ROOT,EvidenceAgent,LocalQwen,save,SYSTEM,function_register
+from eeg_demo.paths import resolve_model_path
 
 class SavedEvidenceAgent(EvidenceAgent):
     """Reuses the inherited loop/assessment contract with persisted measurements.
@@ -22,23 +23,31 @@ class SavedEvidenceAgent(EvidenceAgent):
         function_register.functions.clear();function_register.metadata.clear()
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--source',default='fixed');parser.add_argument('--output',default='final');args=parser.parse_args()
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--source', default='fixed')
+    parser.add_argument('--output', default='final')
+    parser.add_argument('--model-path', help='Local model snapshot. Defaults to EEG_AGENT_MODEL_PATH, then model_source.json.')
+    args = parser.parse_args()
     source=ROOT/'results'/args.source;out=ROOT/'results'/args.output
     assert not out.exists(),'Refined output exists; preserve it before another run'
-    rows=json.loads((source/'runs.json').read_text())
+    rows=json.loads((source/'runs.json').read_text(encoding='utf-8'))
     eligible=[]
     for i,row in enumerate(rows):
         for j,d in enumerate(row['prediction']['candidates']):
             if d['decision']=='uncertain' and d['measurement_support']['meets_minimum_measurement_support']:eligible.append((i,j))
     print('BOUNDARY_REVIEW_ELIGIBLE',[(rows[i]['case'],rows[i]['prediction']['candidates'][j]['candidate_id']) for i,j in eligible],flush=True)
-    shutil.copytree(source,out);env=json.loads((out/'environment.json').read_text());attempts=[]
-    backend=None;started=time.time()
+    backend = None
     if eligible:
-        path=json.loads((ROOT.parent/'eeg-agent-demo/results/qwen_download.json').read_text())['snapshot_path'];backend=LocalQwen(path)
+        try:
+            path = resolve_model_path(args.model_path)
+        except RuntimeError as error:
+            parser.error(str(error))
+        backend = LocalQwen(path)
+    shutil.copytree(source,out);env=json.loads((out/'environment.json').read_text(encoding='utf-8'));attempts=[]
     repair_seconds=0.
     for i,j in eligible:
         row=rows[i];d=copy.deepcopy(row['prediction']['candidates'][j]);cid=d['candidate_id'];t=time.time()
-        folder=out/f"case_{row['case']:02d}";e=json.loads((folder/d['evidence_file']).read_text());repair_dir=out/'boundary_reviews'/f"case_{row['case']:02d}_{cid}"
+        folder=out/f"case_{row['case']:02d}";e=json.loads((folder/d['evidence_file']).read_text(encoding='utf-8'));repair_dir=out/'boundary_reviews'/f"case_{row['case']:02d}_{cid}"
         candidate={'candidate_id':cid,'onset_sec':d['proposed_interval'][0],'offset_sec':d['proposed_interval'][1],'origin':d['origin']}
         agent=SavedEvidenceAgent(backend,repair_dir,candidate,e)
         agent.question='One local boundary recovery review using already measured EEG evidence. This region has sustained numerical support but remains uncertain; its broad interval may include background. Reassess critically: either choose a tighter interval supported for >=50% of its duration and >=10 seconds, or keep rejected/uncertain. The support bins are measurement changes, NOT seizure annotations. Do not promote a physiological state change or artifact just because a threshold passes. Compare local time, spectral evolution and spatial evidence; use only the supplied evidence IDs. Give actual measured numerical reasons. No new broad scan or additional candidates.'
